@@ -30,6 +30,7 @@ import {
 import { AttributionModal } from '../components/AttributionModal';
 import { HeaderBar } from '../components/HeaderBar';
 import { CreateBatchModal } from '../components/CreateBatchModal';
+import { LightboxModal } from '../components/LightboxModal';
 import { FilterPanel } from '../components/FilterPanel';
 import { BulkActionBar, canSubmitBulkRewrite } from '../components/BulkActionBar';
 import { VariantGrid } from '../components/VariantGrid';
@@ -215,6 +216,8 @@ describe('Review Board SSR components & data-testid contracts', () => {
           onToggleCompare={() => undefined}
           onOpenCreateBatch={() => undefined}
           onOpenAttribution={() => undefined}
+          lang="zh"
+          onChangeLang={() => undefined}
         />
         <FilterPanel
           filters={DEFAULT_FILTER_STATE}
@@ -255,8 +258,28 @@ describe('Review Board SSR components & data-testid contracts', () => {
     );
 
     expect(html).toContain('data-testid="review-board-header"');
+    expect(html).toContain('data-testid="lang-toggle"');
     expect(html).toContain('data-testid="new-batch-btn"');
     expect(html).toContain('data-testid="attribution-btn"');
+
+    const lightboxHtml = renderToStaticMarkup(
+      <LightboxModal
+        card={card}
+        lang="zh"
+        safeAreaMode="tiktok"
+        index={0}
+        total={1}
+        busy={false}
+        onPrev={() => undefined}
+        onNext={() => undefined}
+        onKeep={() => undefined}
+        onReject={() => undefined}
+        onOpenCanvas={() => undefined}
+        onClose={() => undefined}
+      />,
+    );
+    expect(lightboxHtml).toContain('data-testid="lightbox-modal"');
+    expect(lightboxHtml).toContain('data-testid="lightbox-close-btn"');
 
     const modalHtml = renderToStaticMarkup(
       <CreateBatchModal

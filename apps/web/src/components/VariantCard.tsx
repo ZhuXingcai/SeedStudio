@@ -1,6 +1,11 @@
 import { useState } from 'react';
 import type { ReviewVariantCard, SafeZoneId } from '@seedstudio/orchestrator/types';
 import {
+  formatTemplateLabel,
+  formatVariantStatus,
+  type ReviewLang,
+} from '../i18n/reviewI18n';
+import {
   computeSafeAreaBands,
   formatFactorTags,
   formatSafeAreaLabel,
@@ -15,12 +20,14 @@ export interface VariantCardProps {
   readonly focused: boolean;
   readonly compared: boolean;
   readonly busy?: boolean | undefined;
+  readonly lang?: ReviewLang | undefined;
   readonly onFocus: (variantId: string) => void;
   readonly onToggleSelect: (variantId: string) => void;
   readonly onToggleCompare: (variantId: string) => void;
   readonly onKeep: (variantId: string) => void;
   readonly onReject: (variantId: string) => void;
   readonly onOpenCanvas: (variantId: string) => void;
+  readonly onPreview?: ((variantId: string) => void) | undefined;
 }
 
 const ASPECT_RATIO_CSS: Record<ReviewVariantCard['ratio'], string> = {
@@ -30,7 +37,7 @@ const ASPECT_RATIO_CSS: Record<ReviewVariantCard['ratio'], string> = {
   '16:9': '16 / 9',
 };
 
-/** Single variant card displaying preview, safe-area overlay, attribution tags, audit badges, and triage actions. */
+/** Gallery-first creative card displaying large artwork mat, safe-area overlay, audit health, and triage controls. */
 export function VariantCard({
   card,
   safeAreaMode,
@@ -38,17 +45,21 @@ export function VariantCard({
   focused,
   compared,
   busy = false,
+  lang = 'zh',
   onFocus,
   onToggleSelect,
   onToggleCompare,
   onKeep,
   onReject,
   onOpenCanvas,
+  onPreview,
 }: VariantCardProps) {
+  const zh = lang === 'zh';
   const [issuesOpen, setIssuesOpen] = useState(false);
   const auditBucket = getVariantAuditBucket(card);
   const factorTags = formatFactorTags(card);
   const bands = computeSafeAreaBands(card, safeAreaMode);
+  const displayName = formatTemplateLabel(card.templateId, lang);
 
   const cardClasses = [
     'rb-card',
@@ -73,39 +84,45 @@ export function VariantCard({
         className={cardClasses}
         onClick={() => onFocus(card.variantId)}
       >
-        <div className="rb-card-top">
-          <label
-            className="rb-checkbox-label"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <input
-              type="checkbox"
-              checked={selected}
-              aria-label={`Select ${card.variantId}`}
-              onChange={() => onToggleSelect(card.variantId)}
-            />
-            <span className="rb-mono rb-card-id">{card.variantId}</span>
-          </label>
+        <div
+          className="rb-thumb-stage"
+          onClick={(event) => {
+            if (onPreview && card.thumbnailUrl) {
+              event.stopPropagation();
+              onFocus(card.variantId);
+              onPreview(card.variantId);
+            }
+          }}
+        >
+          <div className="rb-card-floating-top" onClick={(event) => event.stopPropagation()}>
+            <label className="rb-checkbox-pill">
+              <input
+                type="checkbox"
+                checked={selected}
+                aria-label={`Select ${card.variantId}`}
+                onChange={() => onToggleSelect(card.variantId)}
+              />
+              <span>{card.ratio}</span>
+            </label>
 
-          <div className="rb-card-top-right">
-            <button
-              type="button"
-              className={`rb-icon-chip ${compared ? 'is-active' : ''}`}
-              title="Toggle side-by-side compare"
-              onClick={(event) => {
-                event.stopPropagation();
-                onToggleCompare(card.variantId);
-              }}
-            >
-              <CompareIcon />
-            </button>
-            <span className={`rb-variant-status is-${card.status}`}>
-              {card.status}
-            </span>
+            <div className="rb-card-top-right">
+              <button
+                type="button"
+                className={`rb-icon-chip ${compared ? 'is-active' : ''}`}
+                title={zh ? '加入并排对比' : 'Toggle side-by-side compare'}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onToggleCompare(card.variantId);
+                }}
+              >
+                <CompareIcon />
+              </button>
+              <span className={`rb-variant-status is-${card.status}`}>
+                {formatVariantStatus(card.status, lang)}
+              </span>
+            </div>
           </div>
-        </div>
 
-        <div className="rb-thumb-stage">
           <div
             className="rb-thumb-frame"
             style={{ aspectRatio: ASPECT_RATIO_CSS[card.ratio] }}
@@ -115,23 +132,17 @@ export function VariantCard({
                 key={card.thumbnailUrl}
                 data-testid="variant-thumbnail"
                 src={card.thumbnailUrl}
-                alt={`${card.templateId} ${card.ratio} ${card.locale}`}
+                alt={`${displayName} ${card.ratio} ${card.locale}`}
                 className="rb-thumb-img"
               />
             ) : (
-              <div
-                data-testid="variant-thumbnail"
-                className="rb-thumb-placeholder"
-              >
-                <span>No preview ({card.status})</span>
+              <div data-testid="variant-thumbnail" className="rb-thumb-placeholder">
+                <span>{zh ? `暂无预览 (${card.status})` : `No preview (${card.status})`}</span>
               </div>
             )}
 
             {safeAreaMode !== 'none' ? (
-              <div
-                data-testid="variant-safe-area-overlay"
-                className="rb-safe-overlay"
-              >
+              <div data-testid="variant-safe-area-overlay" className="rb-safe-overlay">
                 {bands.hasOcclusion ? (
                   <>
                     <div
@@ -167,108 +178,130 @@ export function VariantCard({
                         left: `${bands.leftPct}%`,
                       }}
                     />
-                    <span className="rb-safe-label">
-                      {formatSafeAreaLabel(safeAreaMode)}
-                    </span>
+                    <span className="rb-safe-label">{formatSafeAreaLabel(safeAreaMode)}</span>
                   </>
                 ) : (
                   <div className="rb-safe-no-occlusion">
                     <span className="rb-safe-label">
-                      {formatSafeAreaLabel(safeAreaMode)} · No occlusion ({card.ratio})
+                      {formatSafeAreaLabel(safeAreaMode)} · {zh ? '无遮挡' : 'No occlusion'} ({card.ratio})
                     </span>
                   </div>
                 )}
               </div>
             ) : null}
           </div>
-        </div>
 
-        <div data-testid="variant-factor-tags" className="rb-factor-tags">
-          {factorTags.map((tag) => (
-            <span key={tag} className="rb-tag-pill">
-              {tag}
+          {onPreview && card.thumbnailUrl ? (
+            <span className="rb-preview-hover-pill">
+              {zh ? '点击查看大图' : 'Click to inspect'}
             </span>
-          ))}
+          ) : null}
         </div>
 
-        <div data-testid="variant-audit-badges" className="rb-audit-badges">
-          <span className={`rb-audit-pill is-${auditBucket}`}>
-            {auditBucket === 'pass'
-              ? 'PASS'
-              : auditBucket === 'p1'
-                ? 'P1 WARN'
-                : 'P0 FAIL'}
-          </span>
-          <span className="rb-audit-count">P0:{card.p0Count}</span>
-          <span className="rb-audit-count">P1:{card.p1Count}</span>
-          <span className="rb-audit-count">P2:{card.p2Count}</span>
-          {card.fontsFallback ? (
-            <span className="rb-font-fallback-pill">fontsFallback</span>
+        <div className="rb-card-body">
+          <div className="rb-card-heading-row">
+            <h3 className="rb-card-title" title={card.variantId}>
+              {displayName}
+            </h3>
+            <span className="rb-locale-badge">{card.locale.toUpperCase()}</span>
+          </div>
+
+          <div data-testid="variant-factor-tags" className="rb-factor-tags">
+            {factorTags.map((tag) => (
+              <span key={tag} className="rb-tag-pill">
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          <div data-testid="variant-audit-badges" className="rb-audit-badges">
+            <span className={`rb-audit-pill is-${auditBucket}`}>
+              {auditBucket === 'pass'
+                ? zh
+                  ? '体检通过'
+                  : 'PASS'
+                : auditBucket === 'p1'
+                  ? zh
+                    ? '合规提醒'
+                    : 'P1 WARN'
+                  : zh
+                    ? '阻断异常'
+                    : 'P0 FAIL'}
+            </span>
+            <span className="rb-audit-count">
+              P0:{card.p0Count} · P1:{card.p1Count} · P2:{card.p2Count}
+            </span>
+            {card.fontsFallback ? (
+              <span className="rb-font-fallback-pill">fontsFallback</span>
+            ) : null}
+            {card.issues.length > 0 ? (
+              <button
+                type="button"
+                className="rb-link-btn"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  setIssuesOpen((prev) => !prev);
+                }}
+              >
+                {issuesOpen
+                  ? zh
+                    ? '收起'
+                    : 'Hide'
+                  : zh
+                    ? `${card.issues.length} 条详情`
+                    : `${card.issues.length} issue(s)`}
+              </button>
+            ) : null}
+          </div>
+
+          {issuesOpen && card.issues.length > 0 ? (
+            <ul className="rb-issue-list">
+              {card.issues.map((issue, idx) => (
+                <li
+                  key={`${issue.ruleId}-${issue.slotId ?? 'global'}-${idx}`}
+                  className={`rb-issue-item is-${issue.severity.toLowerCase()}`}
+                >
+                  <strong>[{issue.severity}]</strong> {issue.ruleId}
+                  {issue.slotId ? ` (${issue.slotId})` : ''}: {issue.message}
+                </li>
+              ))}
+            </ul>
           ) : null}
-          {card.issues.length > 0 ? (
+
+          <div className="rb-card-actions" onClick={(event) => event.stopPropagation()}>
             <button
               type="button"
-              className="rb-link-btn"
-              onClick={(event) => {
-                event.stopPropagation();
-                setIssuesOpen((prev) => !prev);
-              }}
+              data-testid="variant-decision-keep"
+              className={`rb-btn rb-btn-sm rb-btn-keep ${card.status === 'kept' ? 'is-selected' : ''}`}
+              disabled={busy}
+              onClick={() => onKeep(card.variantId)}
             >
-              {issuesOpen ? 'Hide' : `${card.issues.length} issue(s)`}
+              <CheckIcon />
+              <span>{zh ? '保留' : 'Keep'}</span>
             </button>
-          ) : null}
-        </div>
 
-        {issuesOpen && card.issues.length > 0 ? (
-          <ul className="rb-issue-list">
-            {card.issues.map((issue, idx) => (
-              <li
-                key={`${issue.ruleId}-${issue.slotId ?? 'global'}-${idx}`}
-                className={`rb-issue-item is-${issue.severity.toLowerCase()}`}
-              >
-                <strong>[{issue.severity}]</strong> {issue.ruleId}
-                {issue.slotId ? ` (${issue.slotId})` : ''}: {issue.message}
-              </li>
-            ))}
-          </ul>
-        ) : null}
+            <button
+              type="button"
+              data-testid="variant-decision-reject"
+              className={`rb-btn rb-btn-sm rb-btn-reject ${card.status === 'rejected' ? 'is-selected' : ''}`}
+              disabled={busy}
+              onClick={() => onReject(card.variantId)}
+            >
+              <CloseIcon />
+              <span>{zh ? '淘汰' : 'Reject'}</span>
+            </button>
 
-        <div
-          className="rb-card-actions"
-          onClick={(event) => event.stopPropagation()}
-        >
-          <button
-            type="button"
-            data-testid="variant-decision-keep"
-            className={`rb-btn rb-btn-sm rb-btn-keep ${card.status === 'kept' ? 'is-selected' : ''}`}
-            disabled={busy}
-            onClick={() => onKeep(card.variantId)}
-          >
-            <CheckIcon />
-            <span>Keep</span>
-          </button>
-
-          <button
-            type="button"
-            data-testid="variant-decision-reject"
-            className={`rb-btn rb-btn-sm rb-btn-reject ${card.status === 'rejected' ? 'is-selected' : ''}`}
-            disabled={busy}
-            onClick={() => onReject(card.variantId)}
-          >
-            <CloseIcon />
-            <span>Reject</span>
-          </button>
-
-          <button
-            type="button"
-            data-testid="variant-open-canvas-btn"
-            className="rb-btn rb-btn-sm rb-btn-canvas"
-            disabled={busy}
-            onClick={() => onOpenCanvas(card.variantId)}
-          >
-            <LayersIcon />
-            <span>Refine Layers</span>
-          </button>
+            <button
+              type="button"
+              data-testid="variant-open-canvas-btn"
+              className="rb-btn rb-btn-sm rb-btn-canvas"
+              disabled={busy}
+              onClick={() => onOpenCanvas(card.variantId)}
+            >
+              <LayersIcon />
+              <span>{zh ? '精修图层' : 'Refine Layers'}</span>
+            </button>
+          </div>
         </div>
       </article>
     </div>

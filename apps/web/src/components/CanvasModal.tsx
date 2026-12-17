@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import type { FreeformDocument } from '@seedstudio/canvas-engine';
 import type { SafeAreaOverlayRect } from '@seedstudio/canvas-engine/ui';
 import type { SafeZoneId } from '@seedstudio/orchestrator/types';
+import type { ReviewLang } from '../i18n/reviewI18n';
 import type { CanvasEditingSession } from '../state/useReviewBoardState';
 import {
   computeSafeAreaBands,
@@ -9,9 +10,13 @@ import {
   resolveCanvasImageSrc,
 } from '../utils/reviewFilters';
 
+let canvasSetLangFn: ((lang: 'zh' | 'en') => void) | null = null;
+let pendingCanvasLang: 'zh' | 'en' = 'zh';
+
 const LazySingleImageCanvasEditor = lazy(() =>
   import('@seedstudio/canvas-engine/ui').then((mod) => {
-    mod.setLang('en');
+    canvasSetLangFn = mod.setLang;
+    mod.setLang(pendingCanvasLang);
     return {
       default: mod.SingleImageCanvasEditor,
     };
@@ -21,17 +26,20 @@ const LazySingleImageCanvasEditor = lazy(() =>
 export interface CanvasModalProps {
   readonly session: CanvasEditingSession;
   readonly activeSafeArea: SafeZoneId;
+  readonly lang?: ReviewLang | undefined;
   readonly onSave: (doc: FreeformDocument) => Promise<void>;
   readonly onCancel: () => void;
 }
 
-/** On-demand SingleImageCanvasEditor modal mounting one variant v44 document inside a bounded flex viewport. */
+/** On-demand SingleImageCanvasEditor modal mounting one variant v44 document with live language sync. */
 export function CanvasModal({
   session,
   activeSafeArea,
+  lang = 'zh',
   onSave,
   onCancel,
 }: CanvasModalProps) {
+  const zh = lang === 'zh';
   const latestDocRef = useRef<FreeformDocument>(session.initialDocument);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -39,6 +47,13 @@ export function CanvasModal({
   useEffect(() => {
     latestDocRef.current = session.initialDocument;
   }, [session.initialDocument]);
+
+  useEffect(() => {
+    pendingCanvasLang = lang;
+    if (canvasSetLangFn) {
+      canvasSetLangFn(lang);
+    }
+  }, [lang]);
 
   const effectiveSafeZone =
     activeSafeArea !== 'none' ? activeSafeArea : session.safeZone;
@@ -85,9 +100,10 @@ export function CanvasModal({
       <div className="rb-canvas-shell">
         <div className="rb-canvas-header">
           <div className="rb-canvas-title-group">
-            <strong className="rb-mono">{session.variantId}</strong>
+            <strong>{zh ? '单图活图层精修' : 'Layer Refinement'}</strong>
+            <span className="rb-mono rb-muted-id">{session.variantId}</span>
             <span className="rb-tag-pill">{session.ratio}</span>
-            <span className="rb-tag-pill">{session.locale}</span>
+            <span className="rb-tag-pill">{session.locale.toUpperCase()}</span>
             {effectiveSafeZone !== 'none' ? (
               <span className="rb-tag-pill">
                 {formatSafeAreaLabel(effectiveSafeZone)}
@@ -108,7 +124,7 @@ export function CanvasModal({
               disabled={saving}
               onClick={onCancel}
             >
-              Cancel
+              {zh ? '取消' : 'Cancel'}
             </button>
             <button
               type="button"
@@ -119,7 +135,13 @@ export function CanvasModal({
                 void handleSave();
               }}
             >
-              {saving ? 'Saving & Rendering…' : 'Save & Re-render'}
+              {saving
+                ? zh
+                  ? '保存并重渲染中…'
+                  : 'Saving & Rendering…'
+                : zh
+                  ? '保存并重渲染'
+                  : 'Save & Re-render'}
             </button>
           </div>
         </div>
@@ -128,11 +150,12 @@ export function CanvasModal({
           <Suspense
             fallback={
               <div className="rb-canvas-loading">
-                Loading SingleImageCanvasEditor…
+                {zh ? '正在加载活图层画布编辑器…' : 'Loading SingleImageCanvasEditor…'}
               </div>
             }
           >
             <LazySingleImageCanvasEditor
+              key={lang}
               initialDocument={session.initialDocument}
               resolveImageSrc={resolveCanvasImageSrc}
               onChange={(doc) => {
