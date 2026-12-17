@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.ui.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "declarationMap": true,
+    "rootDir": "src",
+    "outDir": "dist"
+  }
+}

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Ref 01 — Skincare Hero</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #fdfbf7;
+      color: #1c1917;
+      font-family: 'Noto Sans SC', 'PingFang SC', sans-serif;
+    }
+    .canvas {
+      width: 100%;
+      height: 100%;
+      padding: 68px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    body[data-ratio="4:5"] .canvas { padding: 104px 72px 174px 72px; }
+    body[data-ratio="9:16"] .canvas { padding: 235px 160px 405px 60px; gap: 24px; }
+    body[data-ratio="16:9"] .canvas { padding: 56px 96px; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 10px 22px;
+      background: #fef3c7;
+      border: 2px solid #d97706;
+      border-radius: 999px;
+      font-size: 22px;
+      font-weight: 700;
+      color: #92400e;
+    }
+    .brand {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #78716c;
+    }
+    .hero-row {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 44px;
+      flex: 1;
+      padding: 28px 0;
+    }
+    body[data-ratio="9:16"] .hero-row {
+      flex-direction: column;
+      justify-content: center;
+      gap: 36px;
+      padding: 0;
+    }
+    .copy-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    body[data-ratio="9:16"] .copy-col {
+      flex: 0 0 auto;
+      width: 100%;
+    }
+    .headline {
+      font-family: 'Playfair Display', serif;
+      font-size: 64px;
+      font-weight: 700;
+      line-height: 1.08;
+      color: #1c1917;
+    }
+    body[data-ratio="9:16"] .headline { font-size: 68px; }
+    body[data-ratio="16:9"] .headline { font-size: 72px; }
+    .subheadline {
+      font-size: 26px;
+      line-height: 1.45;
+      color: #57534e;
+    }
+    .cta-row {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 18px;
+    }
+    .cta {
+      display: inline-block;
+      padding: 18px 34px;
+      background: #1c1917;
+      color: #ffffff;
+      border-radius: 14px;
+      font-size: 26px;
+      font-weight: 700;
+    }
+    .price {
+      font-size: 28px;
+      font-weight: 800;
+      color: #b45309;
+    }
+    .media-frame {
+      width: 360px;
+      height: 500px;
+      background: #f5efe6;
+      border: 2px solid #e7e5e4;
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      flex-shrink: 0;
+    }
+    body[data-ratio="9:16"] .media-frame { width: 100%; height: 480px; }
+    body[data-ratio="16:9"] .media-frame { width: 420px; height: 540px; }
+    .hero-img {
+      width: 300px;
+      height: 440px;
+      object-fit: contain;
+    }
+    .disclaimer {
+      font-size: 18px;
+      line-height: 1.4;
+      color: #78716c;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="topbar">
+      <div class="badge" data-slot="badge" data-slot-extras='{"role":"badge","maxChars":28}'>CLINICAL VITAMIN C</div>
+      <div class="brand" data-slot="brand_name" data-slot-extras='{"role":"logo","maxChars":24}'>LUMINA LAB</div>
+    </div>
+    <div class="hero-row">
+      <div class="copy-col">
+        <h1 class="headline" data-slot="headline" data-slot-extras='{"role":"headline","required":true,"maxChars":36}'>Brighter Skin in 14 Days</h1>
+        <div class="subheadline" data-slot="subheadline" data-slot-extras='{"role":"subheadline","maxChars":96}'>20% stabilized L-ascorbic acid + ferulic complex for visibly even tone.</div>
+        <div class="cta-row">
+          <div class="cta" data-slot="cta" data-slot-extras='{"role":"cta","required":true,"safeZone":"tiktok"}'>Shop Serum</div>
+          <div class="price" data-slot="price" data-slot-extras='{"role":"price","safeZone":"tiktok"}'>USD 48</div>
+        </div>
+      </div>
+      <div class="media-frame">
+        <img
+          class="hero-img"
+          data-slot="hero_image"
+          data-slot-extras='{"role":"hero-image","required":true,"preserveCutout":true,"contactShadow":true}'
+          width="300"
+          height="440"
+          alt="Lumina Serum"
+          src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27300%27%20height%3D%27440%27%20viewBox%3D%270%200%20300%20440%27%3E%3Crect%20x%3D%27115%27%20y%3D%2720%27%20width%3D%2770%27%20height%3D%2754%27%20rx%3D%2727%27%20fill%3D%27%231e293b%27/%3E%3Crect%20x%3D%2798%27%20y%3D%2768%27%20width%3D%27104%27%20height%3D%2734%27%20rx%3D%278%27%20fill%3D%27%23d97706%27/%3E%3Crect%20x%3D%2770%27%20y%3D%27108%27%20width%3D%27160%27%20height%3D%27302%27%20rx%3D%2724%27%20fill%3D%27%2392400e%27/%3E%3Crect%20x%3D%2786%27%20y%3D%27158%27%20width%3D%27128%27%20height%3D%27196%27%20rx%3D%278%27%20fill%3D%27%23fffbeb%27/%3E%3C/svg%3E"
+        />
+      </div>
+    </div>
+    <div class="disclaimer" data-slot="disclaimer" data-slot-extras='{"role":"disclaimer"}' data-ratio-rule="hide:16:9">*Based on 64-subject instrumental corneometer and chromameter study.</div>
+  </div>
+</body>
+</html>

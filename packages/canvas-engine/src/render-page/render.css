@@ -1,0 +1,236 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.seedstudio-render-stage {
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+.freeform-artboard {
+  position: relative;
+  overflow: visible;
+  transform-origin: top left;
+}
+
+.freeform-artwork-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.freeform-element,
+.freeform-preview-element {
+  position: absolute;
+  touch-action: none;
+  user-select: none;
+}
+
+.freeform-textbox,
+.freeform-preview-textbox {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 0;
+  outline: none;
+  overflow: hidden;
+  background: transparent;
+  line-height: 1.18;
+  padding: 8px;
+  cursor: text;
+  user-select: text;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+:is(.freeform-textbox, .freeform-preview-textbox, .freeform-text-effect)[data-paragraph-spacing] > div + div {
+  margin-block-start: var(--freeform-paragraph-spacing);
+}
+
+:is(.freeform-textbox, .freeform-preview-textbox, .freeform-text-effect)[data-list] {
+  counter-reset: freeform-list-item;
+}
+
+:is(.freeform-textbox, .freeform-preview-textbox, .freeform-text-effect)[data-list] > div {
+  padding-inline-start: var(--freeform-list-indent);
+}
+
+:is(.freeform-textbox, .freeform-preview-textbox, .freeform-text-effect)[data-list] > div::before {
+  display: inline-block;
+  box-sizing: border-box;
+  inline-size: var(--freeform-list-indent);
+  margin-inline-start: calc(-1 * var(--freeform-list-indent));
+  padding-inline-end: 0.4em;
+  text-align: end;
+}
+
+:is(.freeform-textbox, .freeform-preview-textbox, .freeform-text-effect)[data-list='bullet'] > div::before {
+  content: '•';
+}
+
+:is(.freeform-textbox, .freeform-preview-textbox, .freeform-text-effect)[data-list='number'] > div {
+  counter-increment: freeform-list-item;
+}
+
+:is(.freeform-textbox, .freeform-preview-textbox, .freeform-text-effect)[data-list='number'] > div::before {
+  content: counter(freeform-list-item) '.';
+}
+
+:is(.freeform-textbox, .freeform-preview-textbox, .freeform-text-effect)[data-list] > div:is(:empty, :has(> br:only-child))::before {
+  content: none;
+}
+
+:is(.freeform-textbox, .freeform-preview-textbox, .freeform-text-effect)[data-list='number'] > div:is(:empty, :has(> br:only-child)) {
+  counter-increment: none;
+}
+
+.freeform-text-effect {
+  position: absolute;
+  inset: 0;
+  display: block;
+  padding: 8px;
+  overflow: visible;
+  line-height: 1.18;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  pointer-events: none;
+  user-select: none;
+}
+
+.freeform-text-effect-band {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.freeform-shape,
+.freeform-line,
+.freeform-path,
+.freeform-qrcode,
+.freeform-preview-shape,
+.freeform-preview-line,
+.freeform-preview-path,
+.freeform-preview-qrcode {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.freeform-shape,
+.freeform-preview-shape {
+  position: relative;
+  overflow: hidden;
+  border-style: solid;
+}
+
+.freeform-shape-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.freeform-framed-image {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  pointer-events: none;
+}
+
+.freeform-framed-image[data-image-load-state='loading'],
+.freeform-framed-image[data-image-load-state='error'] {
+  background: #e4e4e7;
+}
+
+.freeform-image-content-layer {
+  width: 100%;
+  height: 100%;
+}
+
+.freeform-page-background {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.freeform-image,
+.freeform-preview-image,
+.freeform-shape-image,
+.freeform-page-background-image,
+.freeform-path-image {
+  position: absolute;
+  display: block;
+  max-width: none;
+  max-height: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+.freeform-path-image-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.freeform-path-image-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.shape-rect {
+  border-radius: 16px;
+}
+
+.shape-ellipse {
+  border-radius: 50%;
+}
+
+.shape-triangle {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.shape-star {
+  clip-path: polygon(
+    50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%,
+    50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%
+  );
+}
+
+.shape-hexagon {
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+}
+
+.shape-diamond {
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.shape-pentagon {
+  clip-path: polygon(50% 0%, 100% 38%, 81% 100%, 19% 100%, 0% 38%);
+}
+
+.shape-heart {
+  clip-path: polygon(
+    50% 92%, 38.46% 82.68%, 28.44% 73.87%, 19.93% 64.6%, 12.7% 55.4%,
+    7.2% 46.14%, 3.9% 36.9%, 2.9% 27.71%, 4.9% 18.82%, 9.3% 11.1%,
+    15.9% 6.06%, 24.1% 3.76%, 32.8% 4.04%, 41.4% 6.81%, 50% 11.9%,
+    58.6% 6.81%, 67.2% 4.04%, 75.9% 3.76%, 84.1% 6.06%, 90.7% 11.1%,
+    95.1% 18.82%, 97.1% 27.71%, 96.1% 36.9%, 92.8% 46.14%, 87.3% 55.4%,
+    80.07% 64.6%, 71.56% 73.87%, 61.54% 82.68%
+  );
+}

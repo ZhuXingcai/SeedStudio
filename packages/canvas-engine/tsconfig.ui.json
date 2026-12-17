@@ -1,0 +1,20 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "ES2022.Intl", "DOM", "DOM.Iterable"],
+    "types": [],
+    "jsx": "react-jsx",
+    "noEmit": true
+  },
+  "include": [
+    "src/index.ts",
+    "src/core/**/*.ts",
+    "src/dom/**/*.ts",
+    "src/render-page/**/*.ts",
+    "src/render-page/**/*.tsx",
+    "src/ui/**/*.ts",
+    "src/ui/**/*.tsx"
+  ],
+  "exclude": ["src/**/__tests__/**", "src/**/*.test.ts"]
+}

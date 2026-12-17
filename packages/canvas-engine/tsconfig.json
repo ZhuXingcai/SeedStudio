@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.ui.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "vite.config.ts",
+    "vitest.config.ts",
+    "vitest.render.config.ts"
+  ]
+}

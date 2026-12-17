@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Series — Clean Hero</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #f5f5f4;
+      color: #1c1917;
+      font-family: 'Noto Sans SC', 'PingFang SC', sans-serif;
+    }
+    .canvas {
+      width: 100%;
+      height: 100%;
+      padding: 12px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    body[data-ratio="4:5"] .canvas { padding: 94px 48px 4px 48px; gap: 4px; }
+    body[data-ratio="9:16"] .canvas { padding: 225px 60px 80px 60px; gap: 20px; }
+    body[data-ratio="16:9"] .canvas {
+      flex-direction: row;
+      padding: 36px 48px;
+      gap: 28px;
+    }
+    .copy-header {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+    body[data-ratio="4:5"] .copy-header { gap: 10px; }
+    body[data-ratio="9:16"] .copy-header { padding-right: 100px; gap: 14px; }
+    body[data-ratio="16:9"] .copy-header {
+      width: 32%;
+      align-items: flex-start;
+      text-align: left;
+      gap: 14px;
+    }
+    .brand { font-size: 16px; line-height: 1.15; font-weight: 800; letter-spacing: 3px; color: #57534e; }
+    body[data-ratio="4:5"] .brand { font-size: 15px; line-height: 1.1; }
+    body[data-ratio="9:16"] .brand,
+    body[data-ratio="16:9"] .brand { font-size: 18px; }
+    .headline { font-size: 34px; font-weight: 800; line-height: 1.1; color: #1c1917; }
+    body[data-ratio="4:5"] .headline { font-size: 32px; line-height: 1.08; }
+    body[data-ratio="9:16"] .headline,
+    body[data-ratio="16:9"] .headline { font-size: 54px; line-height: 1.08; }
+    .subheadline { font-size: 18px; line-height: 1.15; color: #57534e; }
+    body[data-ratio="4:5"] .subheadline { font-size: 16px; line-height: 1.1; }
+    body[data-ratio="9:16"] .subheadline,
+    body[data-ratio="16:9"] .subheadline { font-size: 24px; }
+    .hero-wrap {
+      width: 960px;
+      height: 932px;
+      background: #ffffff;
+      border: 2px solid #e7e5e4;
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+    }
+    body[data-ratio="4:5"] .hero-wrap { width: 960px; height: 1152px; padding: 1px; }
+    body[data-ratio="9:16"] .hero-wrap { width: 960px; height: 1185px; padding: 12px; }
+    body[data-ratio="16:9"] .hero-wrap { width: 1200px; height: 1000px; padding: 10px; }
+    .hero-img { width: 924px; height: 924px; object-fit: contain; }
+    body[data-ratio="4:5"] .hero-img { width: 948px; height: 1150px; }
+    body[data-ratio="9:16"] .hero-img { width: 936px; height: 1155px; }
+    body[data-ratio="16:9"] .hero-img { width: 1180px; height: 980px; object-fit: cover; }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="copy-header">
+      <div class="brand" data-slot="brand_name" data-slot-extras='{"role":"logo"}'>KETTLE 08 STUDIO</div>
+      <h1 class="headline" data-slot="headline" data-slot-extras='{"role":"headline","required":true}'>Precision Gooseneck Pour</h1>
+      <div class="subheadline" data-slot="subheadline" data-slot-extras='{"role":"subheadline"}'>900mL matte ceramic-coated steel · 1°C PID control</div>
+    </div>
+    <div class="hero-wrap">
+      <img
+        class="hero-img"
+        data-slot="hero_image"
+        data-slot-extras='{"role":"hero-image","required":true,"preserveCutout":true,"contactShadow":true}'
+        width="924"
+        height="924"
+        alt="Clean Product Hero"
+        src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27924%27%20height%3D%27924%27%20viewBox%3D%270%200%20924%20924%27%3E%3Crect%20x%3D%27242%27%20y%3D%27120%27%20width%3D%27440%27%20height%3D%27580%27%20rx%3D%2732%27%20fill%3D%27%231c1917%27/%3E%3Crect%20x%3D%27202%27%20y%3D%27700%27%20width%3D%27520%27%20height%3D%2772%27%20rx%3D%2712%27%20fill%3D%27%230c0a09%27/%3E%3C/svg%3E"
+      />
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+{
+  "name": "@seedstudio/canvas-engine",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": ["**/*.css"],
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./dist/index.js"
+    },
+    "./render-node": {
+      "types": "./src/render-node/index.ts",
+      "default": "./dist/render-node/index.js"
+    },
+    "./dom": {
+      "types": "./src/dom/index.ts",
+      "default": "./dist/dom/index.js"
+    },
+    "./render-page": {
+      "types": "./src/render-page/renderPage.tsx",
+      "default": "./dist/render-page/renderPage.js"
+    },
+    "./ui": {
+      "types": "./src/ui/index.ts",
+      "default": "./dist/ui/index.js"
+    },
+    "./ui/styles.css": "./dist/ui/styles.css",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.core.build.json --emitDeclarationOnly && tsc -p tsconfig.ui.build.json --emitDeclarationOnly && node scripts/build.mjs && vite build",
+    "build:types": "tsc -p tsconfig.core.build.json --emitDeclarationOnly && tsc -p tsconfig.ui.build.json --emitDeclarationOnly",
+    "build:dist": "node scripts/build.mjs",
+    "build:render": "vite build",
+    "typecheck": "tsc -p tsconfig.core.json --noEmit && tsc -p tsconfig.ui.json --noEmit",
+    "test": "vitest run",
+    "test:render-smoke": "vitest run --config vitest.render.config.ts"
+  },
+  "dependencies": {
+    "html-to-image": "^1.11.11",
+    "playwright-core": "^1.61.1",
+    "qrcode": "^1.5.4"
+  },
+  "peerDependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "esbuild": "^0.28.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^4.1.12"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

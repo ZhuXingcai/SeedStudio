@@ -1,0 +1,20 @@
+services:
+  seedstudio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: seedstudio-mcp
+    restart: unless-stopped
+    ports:
+      - "3333:3333"
+    environment:
+      NODE_ENV: production
+      SEEDSTUDIO_DATA_DIR: /data
+      SEEDSTUDIO_MAX_CONTEXTS: ${SEEDSTUDIO_MAX_CONTEXTS:-2}
+      SEEDSTUDIO_IMAGE_PROVIDER: ${SEEDSTUDIO_IMAGE_PROVIDER:-auto}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_BASE_URL: ${GEMINI_BASE_URL:-}
+    volumes:
+      - ./data:/data

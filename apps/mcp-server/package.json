@@ -1,0 +1,23 @@
+{
+  "name": "@seedstudio/mcp-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "seedstudio-mcp": "./dist/index.mjs"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@seedstudio/creative-audit": "workspace:*",
+    "@seedstudio/media-assets": "workspace:*",
+    "@seedstudio/orchestrator": "workspace:*",
+    "@seedstudio/storage": "workspace:*",
+    "@seedstudio/template-dsl": "workspace:*",
+    "zod": "^4.6.7"
+  }
+}

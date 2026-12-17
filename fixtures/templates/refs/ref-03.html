@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Ref 03 — Fitness Split Comparison</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #18181b;
+      color: #fafafa;
+      font-family: 'Noto Sans SC', 'PingFang SC', sans-serif;
+    }
+    .canvas {
+      width: 100%;
+      height: 100%;
+      padding: 68px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    body[data-ratio="4:5"] .canvas { padding: 104px 72px 174px 72px; }
+    body[data-ratio="9:16"] .canvas { padding: 235px 160px 405px 60px; }
+    body[data-ratio="16:9"] .canvas { padding: 52px 96px; }
+    .header { display: flex; flex-direction: column; gap: 18px; }
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 10px 22px;
+      background: #f97316;
+      color: #0f172a;
+      border-radius: 999px;
+      font-size: 22px;
+      font-weight: 800;
+    }
+    .headline {
+      font-size: 64px;
+      font-weight: 800;
+      line-height: 1.06;
+      color: #ffffff;
+    }
+    body[data-ratio="9:16"] .headline { font-size: 74px; }
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      flex: 1;
+    }
+    body[data-ratio="9:16"] .split-grid { grid-template-columns: 1fr; }
+    .col-legacy {
+      background: #27272a;
+      border: 2px solid #ef4444;
+      border-radius: 20px;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+    .col-ours {
+      background: #064e3b;
+      border: 2px solid #34d399;
+      border-radius: 20px;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+    .col-title-bad { font-size: 24px; font-weight: 800; color: #fca5a5; }
+    .col-title-good { font-size: 24px; font-weight: 800; color: #6ee7b7; }
+    .col-body { font-size: 24px; line-height: 1.5; color: #f4f4f5; }
+    .footer { display: flex; flex-direction: column; gap: 16px; }
+    .cta {
+      display: inline-block;
+      width: fit-content;
+      padding: 22px 42px;
+      background: #f97316;
+      color: #0f172a;
+      border-radius: 16px;
+      font-size: 28px;
+      font-weight: 800;
+    }
+    .disclaimer { font-size: 20px; color: #a1a1aa; }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="header">
+      <div class="badge" data-slot="badge" data-slot-extras='{"role":"badge"}'>HYDRATION + ELECTROLYTES</div>
+      <h1 class="headline" data-slot="headline" data-slot-extras='{"role":"headline","required":true}'>Zero Sugar. Pure Recovery.</h1>
+    </div>
+    <div class="split-grid">
+      <div class="col-legacy" data-slot="legacy_column" data-slot-extras='{"role":"comparison"}'>
+        <div class="col-title-bad">LEGACY DRINKS</div>
+        <div class="col-body">34g added sugar · Artificial dyes · Mid-session crash</div>
+      </div>
+      <div class="col-ours" data-slot="ours_column" data-slot-extras='{"role":"comparison"}'>
+        <div class="col-title-good">VELVET HYDRATE</div>
+        <div class="col-body">1,000mg sea sodium · 0g sugar · Clean citrus finish</div>
+      </div>
+    </div>
+    <div class="footer">
+      <div class="cta" data-slot="cta" data-slot-extras='{"role":"cta","required":true,"safeZone":"ig-reels"}'>Claim 20% Off Starter Pack</div>
+      <div class="disclaimer" data-slot="disclaimer" data-slot-extras='{"role":"disclaimer"}'>30-day money-back guarantee · Ships within 24h</div>
+    </div>
+  </div>
+</body>
+</html>

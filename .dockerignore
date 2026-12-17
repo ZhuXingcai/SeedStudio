@@ -1,0 +1,51 @@
+# Dependencies are installed inside build/prod-deps stages.
+node_modules
+**/node_modules
+
+# Runtime state must never enter an image layer.
+.seedstudio
+eval-out
+data
+**/*.sqlite*
+**/*.db*
+
+# Existing build output and test/lint caches.
+dist
+**/dist
+**/dist-render
+*.tsbuildinfo
+test-results
+playwright-report
+coverage
+
+# Tests and development-only documentation (keep SKILL.md and fixtures/).
+e2e
+**/*.test.*
+docs
+/*.md
+!packages/template-dsl/SKILL.md
+
+# Repository, IDE, and agent metadata.
+.git
+.gitignore
+.worktrees
+worktrees
+.vscode
+.idea
+.zcodeignore
+.superpowers
+.agents
+
+# Local environment, secrets, and logs.
+.env
+.env.*
+**/.env
+**/.env.*
+secrets
+**/secrets
+*.pem
+*.key
+*.log
+scripts/.e2e-audit.log
+.DS_Store
+Thumbs.db

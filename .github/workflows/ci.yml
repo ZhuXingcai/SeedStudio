@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      SEEDSTUDIO_MAX_CONTEXTS: "2"
+      npm_config_onnxruntime_node_install_cuda: skip
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Enable Corepack & Install Dependencies
+        run: |
+          corepack enable
+          corepack pnpm install --frozen-lockfile
+
+      - name: Install Chromium for Headless Rendering
+        run: |
+          node ./packages/canvas-engine/node_modules/playwright-core/cli.js install --with-deps chromium
+
+      - name: Build Monorepo
+        run: corepack pnpm build
+
+      - name: Typecheck, Lint, Depcruise & Unit Tests
+        run: corepack pnpm check
+
+      - name: E2E Contract & Guard Tests
+        run: |
+          npx tsc -p e2e/tsconfig.json --noEmit
+          npx vitest run e2e/fixtures.test.ts e2e/guard.test.ts

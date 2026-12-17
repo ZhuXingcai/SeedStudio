@@ -1,0 +1,1130 @@
+{
+  "version": 1,
+  "thresholds": {
+    "p0PassRate": 0.9,
+    "silentDropCount": 0,
+    "multiRatioReflowRate": 0.85,
+    "cutoutTextPreservedRate": 1.0,
+    "maxDurationMs": 90000
+  },
+  "items": [
+    {
+      "id": "matrix-01-serum-us-vs-them",
+      "category": "matrix",
+      "mode": "matrix",
+      "templateId": "us-vs-them",
+      "templateHtmlPath": "fixtures/templates/matrix/us-vs-them.html",
+      "ratios": ["1:1", "4:5", "9:16"],
+      "locale": "en",
+      "expectedCurrency": "USD",
+      "safeZone": "tiktok",
+      "cutoutOverlay": true,
+      "factorTags": {
+        "angle": "comparison",
+        "hook": "stability-proof",
+        "subject": "lumina-serum"
+      },
+      "brandKit": {
+        "name": "Lumina Lab",
+        "primaryColor": "#0f172a",
+        "accentColor": "#f97316",
+        "fontFamily": "'Noto Sans SC', 'PingFang SC', sans-serif",
+        "forbiddenWords": ["miracle cure", "100% guaranteed"],
+        "disclaimer": "*64-subject instrumental study."
+      },
+      "assets": {
+        "subjectImage": "fixtures/images/subjects/serum-bottle-1080.png",
+        "sceneImage": "fixtures/images/scenes/studio-linen-1080.png"
+      },
+      "slots": {
+        "badge": "SIDE-BY-SIDE PROOF",
+        "headline": "Why Switch From Ordinary Vitamin C?",
+        "us_points": "US: 20% stabilized L-ascorbic + pH 3.2 airless amber seal",
+        "them_points": "THEM: Oxidizes in 14 days · sticky synthetic filler",
+        "cta": "Upgrade Routine",
+        "price": "$48"
+      },
+      "expectations": {
+        "maxP0AfterFix": 0,
+        "allowDropped": false,
+        "requireCutoutPixelIntegrity": true
+      }
+    },
+    {
+      "id": "matrix-02-matcha-bold-hook",
+      "category": "matrix",
+      "mode": "matrix",
+      "templateId": "bold-hook-hero",
+      "templateHtmlPath": "fixtures/templates/matrix/bold-hook-hero.html",
+      "ratios": ["1:1", "4:5", "9:16"],
+      "locale": "en",
+      "expectedCurrency": "USD",
+      "safeZone": "ig-reels",
+      "cutoutOverlay": true,
+      "factorTags": {
+        "angle": "bold-hook",
+        "hook": "anti-filler",
+        "subject": "uji-matcha"
+      },
+      "brandKit": {
+        "name": "Uji Harvest",
+        "primaryColor": "#064e3b",
+        "accentColor": "#f59e0b",
+        "fontFamily": "'Archivo Black', sans-serif",
+        "forbiddenWords": ["cures disease"],
+        "disclaimer": "First harvest Kyoto matcha."
+      },
+      "assets": {
+        "subjectImage": "fixtures/images/subjects/matcha-tin-1080.png",
+        "sceneImage": "fixtures/images/scenes/botanical-mist-1080x1350.png"
+      },
+      "slots": {
+        "badge": "FIRST HARVEST",
+        "headline": "Stop Drinking Bitter Culinary Dust.",
+        "subheadline": "Shade-grown 28 days in Uji, stone-milled to order.",
+        "cta": "Try Uji No.1 · $34",
+        "mobile_bonus": "Free bamboo whisk on first tin"
+      },
+      "expectations": {
+        "maxP0AfterFix": 0,
+        "allowDropped": false,
+        "requireCutoutPixelIntegrity": true
+      }
+    },
+    {
+      "id": "matrix-03-earbuds-feature-callout",
+      "category": "matrix",
+      "mode": "matrix",
+      "templateId": "feature-callout",
+      "templateHtmlPath": "fixtures/templates/matrix/feature-callout.html",
+      "ratios": ["1:1", "4:5", "9:16"],
+      "locale": "en",
+      "expectedCurrency": "USD",
+      "safeZone": "yt-shorts",
+      "cutoutOverlay": true,
+      "factorTags": {
+        "angle": "feature-callout",
+        "hook": "48h-anc",
+        "subject": "aero-pods-pro"
+      },
+      "brandKit": {
+        "name": "Aero Acoustics",
+        "primaryColor": "#0f172a",
+        "accentColor": "#22d3ee",
+        "fontFamily": "'Noto Sans SC', 'PingFang SC', sans-serif"
+      },
+      "assets": {
+        "subjectImage": "fixtures/images/subjects/earbuds-case-1080.png",
+        "sceneImage": "fixtures/images/scenes/dark-slate-1080x1920.png"
+      },
+      "slots": {
+        "headline": "Three Acoustic Upgrades Inside",
+        "feature_1": "01 · 48H Battery + 10-min Fast Charge",
+        "feature_2": "02 · -46dB Dual-Mic Adaptive ANC",
+        "feature_3": "03 · IPX5 All-Weather Acoustic Seal",
+        "cta": "Shop Aero Pods Pro · $129",
+        "brand_name": "AERO ACOUSTICS"
+      },
+      "expectations": {
+        "maxP0AfterFix": 0,
+        "allowDropped": false,
+        "requireCutoutPixelIntegrity": true
+      }
+    },
+    {
+      "id": "matrix-04-sunscreen-before-after",
+      "category": "matrix",
+      "mode": "matrix",
+      "templateId": "before-after",
+      "templateHtmlPath": "fixtures/templates/matrix/us-vs-them.html",
+      "ratios": ["1:1", "4:5", "9:16"],
+      "locale": "en",
+      "expectedCurrency": "USD",
+      "safeZone": "tiktok",
+      "cutoutOverlay": true,
+      "factorTags": {
+        "angle": "before-after",
+        "hook": "zero-white-cast",
+        "subject": "solaris-uv"
+      },
+      "brandKit": {
+        "name": "Solaris UV",
+        "primaryColor": "#9a3412",
+        "accentColor": "#f97316",
+        "fontFamily": "'Noto Sans SC', 'PingFang SC', sans-serif"
+      },
+      "assets": {
+        "subjectImage": "fixtures/images/subjects/sunscreen-tube-1080.png",
+        "sceneImage": "fixtures/images/scenes/marble-vanity-1080x1350.png"
+      },
+      "slots": {
+        "badge": "ZERO WHITE CAST",
+        "headline": "Mineral SPF That Disappears on Skin",
+        "us_points": "AFTER: Weightless sheer finish · SPF 50+ PA++++",
+        "them_points": "BEFORE: Chalky zinc streaks & heavy grease",
+        "cta": "Get Solaris UV",
+        "price": "$28"
+      },
+      "expectations": {
+        "maxP0AfterFix": 0,
+        "allowDropped": false,
+        "requireCutoutPixelIntegrity": true
+      }
+    },
+    {
+      "id": "matrix-05-coffee-social-proof",
+      "category": "matrix",
+      "mode": "matrix",
+      "templateId": "social-proof",
+      "templateHtmlPath": "fixtures/templates/matrix/bold-hook-hero.html",
+      "ratios": ["1:1", "4:5", "9:16"],
+      "locale": "en",
+      "expectedCurrency": "USD",
+      "safeZone": "ig-reels",
+      "cutoutOverlay": true,
+      "factorTags": {
+        "angle": "social-proof",
+        "hook": "sca-88-rating",
+        "subject": "altiplano-coffee"
+      },
+      "brandKit": {
+        "name": "Altiplano Roasters",
+        "primaryColor": "#0f766e",
+        "accentColor": "#d97706",
+        "fontFamily": "'Noto Sans SC', 'PingFang SC', sans-serif"
+      },
+      "assets": {
+        "subjectImage": "fixtures/images/subjects/coffee-bag-1080.png",
+        "sceneImage": "fixtures/images/scenes/wood-desk-1920x1080.png"
+      },
+      "slots": {
+        "badge": "4.9★ · 2,400+ REVIEWS",
+        "headline": "Barista-Grade Washed Huila at Home",
+        "subheadline": "Roasted every Tuesday · SCA 88.5 single-origin beans.",
+        "cta": "Try Whole Bean · $19",
+        "mobile_bonus": "Free 2-day roast dispatch"
+      },
+      "expectations": {
+        "maxP0AfterFix": 0,
+        "allowDropped": false,
+        "requireCutoutPixelIntegrity": true
+      }
+    },
+    {
+      "id": "matrix-06-pet-chews-ugc-note",
+      "category": "matrix",
+      "mode": "matrix",
+      "templateId": "ugc-note",
+      "templateHtmlPath": "fixtures/templates/matrix/feature-callout.html",
+      "ratios": ["1:1", "4:5", "9:16"],
+      "locale": "en",
+      "expectedCurrency": "USD",
+      "safeZone": "tiktok",
+      "cutoutOverlay": true,
+      "factorTags": {
+        "angle": "ugc-note",
+        "hook": "senior-dog-mobility",
+        "subject": "pawvital-chews"
+      },
+      "brandKit": {
+        "name": "PawVital",
+        "primaryColor": "#065f46",
+        "accentColor": "#d97706",
+        "fontFamily": "'Noto Sans SC', 'PingFang SC', sans-serif",
+        "disclaimer": "Formulated with NASC quality ingredients."
+      },
+      "assets": {
+        "subjectImage": "fixtures/images/subjects/pet-chews-jar-1080.png",
+        "sceneImage": "fixtures/images/scenes/pastel-terrazzo-1080.png"
+      },
+      "slots": {
+        "headline": "Why 18,000 Dog Parents Reorder Monthly",
+        "feature_1": "01 · Vet-formulated Glucosamine + MSM",
+        "feature_2": "02 · Green-lipped mussel for stiff hips",
+        "feature_3": "03 · Zero corn, soy, or artificial fillers",
+        "cta": "Save 25% First Jar · $32",
+        "brand_name": "PAWVITAL VET"
+      },
+      "expectations": {
+        "maxP0AfterFix": 0,
+        "allowDropped": false,
+        "requireCutoutPixelIntegrity": true
+      }
+    },
+    {
+      "id": "matrix-07-collagen-price-anchor",
+      "category": "matrix",
+      "mode": "matrix",
+      "templateId": "price-anchor",
+      "templateHtmlPath": "fixtures/templates/matrix/price-anchor.html",
+      "ratios": ["1:1", "4:5", "9:16"],
+      "locale": "en",
+      "expectedCurrency": "USD",
+      "safeZone": "tiktok",
+      "cutoutOverlay": true,
+      "factorTags": {
+        "angle": "price-anchor",
+        "hook": "daily-cost-comparison",
+        "subject": "velvet-collagen"
+      },
+      "brandKit": {
+        "name": "Velvet Wellness",
+        "primaryColor": "#881337",
+        "accentColor": "#fb7185",
+        "fontFamily": "'Noto Sans SC', 'PingFang SC', sans-serif"
+      },
+      "assets": {
+        "subjectImage": "fixtures/images/subjects/collagen-tub-1080.png",
+        "sceneImage": "fixtures/images/scenes/pastel-terrazzo-1080.png"
+      },
+      "slots": {
+        "badge": "30-DAY SUPPLY",
+        "headline": "Less Than One Morning Latte",
+        "anchor_price": "Regularly $64.00",
+        "price": "$39.00",
+        "subheadline": "10,000mg peptides · $1.30 per serving",
+        "cta": "Claim 39% Off",
+        "disclaimer": "30-day empty-tub guarantee"
+      },
+      "expectations": {
+        "maxP0AfterFix": 0,
+        "allowDropped": false,
+        "requireCutoutPixelIntegrity": true
+      }
+    },
+    {
+      "id": "matrix-08-kettle-bundle-value",
+      "category": "matrix",
+      "mode": "matrix",
+      "templateId": "bundle-value",
+      "templateHtmlPath": "fixtures/templates/matrix/price-anchor.html",
+      "ratios": ["1:1", "4:5", "9:16"],
+      "locale": "en",
+      "expectedCurrency": "USD",
+      "safeZone": "ig-reels",
+      "cutoutOverlay": true,
+      "factorTags": {
+        "angle": "bundle-value",
+        "hook": "pour-over-kit",
+        "subject": "kettle-08"
+      },
+      "brandKit": {
+        "name": "Kettle 08 Studio",
+        "primaryColor": "#1c1917",
+        "accentColor": "#f59e0b",
+        "fontFamily": "'Noto Sans SC', 'PingFang SC', sans-serif"
+      },
+      "assets": {
+        "subjectImage": "fixtures/images/subjects/ceramic-kettle-1080.png",
+        "sceneImage": "fixtures/images/scenes/warm-concrete-1080.png"
+      },
+      "slots": {
+        "badge": "POUR-OVER BUNDLE",
+        "headline": "PID Kettle + Dripper Set",
+        "anchor_price": "Individual $178.00",
+        "price": "$129.00",
+        "subheadline": "900mL 1°C PID precision + free scale",
+        "cta": "Get Bundle Deal",
+        "disclaimer": "2-year heating element warranty"
+      },
+      "expectations": {
+        "maxP0AfterFix": 0,
+        "allowDropped": false,
+        "requireCutoutPixelIntegrity": true
+      }
+    },
+    {
+      "id": "series-01-matcha-launch-set",
+      "category": "series",
+      "mode": "series",
+      "templateId": "clean-hero",
+      "templateHtmlPath": "fixtures/templates/series/product-launch-series.html",
+      "ratios": ["1:1", "4:5"],
+      "locale": "en",
+      "expectedCurrency": "USD",
+      "safeZone": "none",
+      "cutoutOverlay": true,
+      "brandKit": {
+        "name": "Uji Harvest",
+        "primaryColor": "#065f46",
+        "accentColor": "#10b981",
+        "fontFamily": "'Noto Sans SC', 'PingFang SC', sans-serif"
+      },
+      "assets": {
+        "subjectImage": "fixtures/images/subjects/matcha-tin-1080.png",
+        "sceneImage": "fixtures/images/scenes/botanical-mist-1080x1350.png"
+      },
+      "pages": [
+        { "role": "clean-hero", "templateId": "clean-hero", "minSubjectAreaRatio": 0.85 },
+        { "role": "spec-table", "templateId": "spec-table" },
+        { "role": "trust-guarantee", "templateId": "trust-guarantee" }
+      ],
+      "slots": {
+        "hero_badge": "PAGE 01 · CLEAN HERO",
+        "hero_headline": "Uji No.1 Ceremonial Matcha",
+        "spec_badge": "PAGE 02 · SPEC SHEET",
+        "spec_headline": "Origin & Grade Metrics",
+        "trust_badge": "PAGE 03 · GUARANTEE",
+        "trust_headline": "Tested for Purity & Freshness",
+        "trust_cta": "Order Fresh Harvest"
+      },
+      "expectations": {
+        "maxP0AfterFix": 0,
+        "allowDropped": false,
+        "requirePaletteConsistency": true
+      }
+    },
+    {
+      "id": "series-02-kettle-clean-hero",
+      "category": "series",
+      "mode": "series",
+      "templateId": "clean-hero",
+      "templateHtmlPath": "fixtures/templates/series/clean-hero.html",
+      "ratios": ["1:1", "4:5", "16:9"],
+      "locale": "en",
+      "expectedCurrency": "USD",
+      "safeZone": "none",
+      "cutoutOverlay": true,
+      "brandKit": {
+        "name": "Kettle 08 Studio",
+        "primaryColor": "#1c1917",
+        "accentColor": "#b45309",
+        "fontFamily": "'Noto Sans SC', 'PingFang SC', sans-serif"
+      },
+      "assets": {
+        "subjectImage": "fixtures/images/subjects/ceramic-kettle-1080.png",
+        "sceneImage": "fixtures/images/scenes/warm-concrete-1080.png"
+      },
+      "pages": [
+        { "role": "clean-hero", "templateId": "clean-hero", "minSubjectAreaRatio": 0.85 },
+        { "role": "lifestyle-banner", "templateId": "lifestyle-banner" }
+      ],
+      "slots": {
+        "brand_name": "KETTLE 08 STUDIO",
+        "headline": "Precision Gooseneck Pour",
+        "subheadline": "900mL matte ceramic-coated steel · 1°C PID control"
+      },
+      "expectations": {
+        "maxP0AfterFix": 0,
+        "allowDropped": false,
+        "requirePaletteConsistency": true
+      }
+    },
+    {
+      "id": "series-03-serum-lifestyle-set",
+      "category": "series",
+      "mode": "series",
+      "templateId": "lifestyle-banner",
+      "templateHtmlPath": "fixtures/templates/series/product-launch-series.html",
+      "ratios": ["4:5", "1:1"],
+      "locale": "en",
+      "expectedCurrency": "USD",
+      "safeZone": "none",
+      "cutoutOverlay": true,
+      "brandKit": {
+        "name": "Lumina Lab",
+        "primaryColor": "#1e293b",
+        "accentColor": "#d97706",
+        "fontFamily": "'Playfair Display', serif"
+      },
+      "assets": {
+        "subjectImage": "fixtures/images/subjects/serum-bottle-1080.png",
+        "sceneImage": "fixtures/images/scenes/marble-vanity-1080x1350.png"
+      },
+      "pages": [
+        { "role": "lifestyle-banner", "templateId": "lifestyle-banner" },
+        { "role": "how-to-steps", "templateId": "how-to-steps" },
+        { "role": "trust-guarantee", "templateId": "trust-guarantee" }
+      ],
+      "slots": {
+        "hero_badge": "AM ROUTINE",
+        "hero_headline": "Lumina C+ 20% Brightening",
+        "spec_badge": "3-STEP RITUAL",
+        "spec_headline": "Cleanse · 3 Drops · SPF",
+        "trust_badge": "DERM TESTED",
+        "trust_headline": "Airless Amber Potency Lock",
+        "trust_cta": "Shop 30 mL Bottle"
+      },
+      "expectations": {
+        "maxP0AfterFix": 0,
+        "allowDropped": false,
+        "requirePaletteConsistency": true
+      }
+    },
+    {
+      "id": "series-04-earbuds-spec-set",
+      "category": "series",
+      "mode": "series",
+      "templateId": "spec-table",
+      "templateHtmlPath": "fixtures/templates/series/product-launch-series.html",
+      "ratios": ["1:1", "4:5"],
+      "locale": "en",
+      "expectedCurrency": "USD",
+      "safeZone": "none",
+      "cutoutOverlay": true,
+      "brandKit": {
+        "name": "Aero Acoustics",
+        "primaryColor": "#111827",
+        "accentColor": "#22d3ee",
+        "fontFamily": "'Noto Sans SC', 'PingFang SC', sans-serif"
+      },
+      "assets": {
+        "subjectImage": "fixtures/images/subjects/earbuds-case-1080.png",
+        "sceneImage": "fixtures/images/scenes/neon-grid-1080x1920.png"
+      },
+      "pages": [
+        { "role": "clean-hero", "templateId": "clean-hero" },
+        { "role": "spec-table", "templateId": "spec-table" },
+        { "role": "whats-in-box", "templateId": "whats-in-box" }
+      ],
+      "slots": {
+        "hero_badge": "FLAGSHIP ANC",
+        "hero_headline": "Aero Pods Pro",
+        "spec_badge": "HARDWARE SPECS",
+        "spec_headline": "Engineered for 48H Endurance",
+        "trust_badge": "IN THE BOX",
+        "trust_headline": "Earbuds + Case + 4 Tip Sizes",
+        "trust_cta": "Explore Full Specs"
+      },
+      "expectations": {
+        "maxP0AfterFix": 0,
+        "allowDropped": false,
+        "requirePaletteConsistency": true
+      }
+    },
+    {
+      "id": "series-05-sunscreen-howto-set",
+      "category": "series",
+      "mode": "series",
+      "templateId": "how-to-steps",
+      "templateHtmlPath": "fixtures/templates/series/product-launch-series.html",
+      "ratios": ["4:5"],
+      "locale": "en",
+      "expectedCurrency": "USD",
+      "safeZone": "none",
+      "cutoutOverlay": true,
+      "brandKit": {
+        "name": "Solaris UV",
+        "primaryColor": "#9a3412",
+        "accentColor": "#fb923c",
+        "fontFamily": "'Noto Sans SC', 'PingFang SC', sans-serif"
+      },
+      "assets": {
+        "subjectImage": "fixtures/images/subjects/sunscreen-tube-1080.png",
+        "sceneImage": "fixtures/images/scenes/studio-linen-1080.png"
+      },
+      "pages": [
+        { "role": "how-to-steps", "templateId": "how-to-steps" },
+        { "role": "spec-table", "templateId": "spec-table" },
+        { "role": "trust-guarantee", "templateId": "trust-guarantee" }
+      ],
+      "slots": {
+        "hero_badge": "DAILY UV SHIELD",
+        "hero_headline": "Solaris SPF 50+ PA++++",
+        "spec_badge": "APPLICATION GUIDE",
+        "spec_headline": "Two-Finger Rule · Zero Cast",
+        "trust_badge": "REEF SAFE",
+        "trust_headline": "Broad-Spectrum UVA/UVB Tested",
+        "trust_cta": "Shop 50 ml Tube"
+      },
+      "expectations": {
+        "maxP0AfterFix": 0,
+        "allowDropped": false,
+        "requirePaletteConsistency": true
+      }
+    },
+    {
+      "id": "series-06-pet-chews-box-trust",
+      "category": "series",
+      "mode": "series",
+      "templateId": "whats-in-box",
+      "templateHtmlPath": "fixtures/templates/series/product-launch-series.html",
+      "ratios": ["1:1", "4:5"],
+      "locale": "en",
+      "expectedCurrency": "USD",
+      "safeZone": "none",
+      "cutoutOverlay": true,
+      "brandKit": {
+        "name": "PawVital",
+        "primaryColor": "#065f46",
+        "accentColor": "#d97706",
+        "fontFamily": "'Noto Sans SC', 'PingFang SC', sans-serif"
+      },
+      "assets": {
+        "subjectImage": "fixtures/images/subjects/pet-chews-jar-1080.png",
+        "sceneImage": "fixtures/images/scenes/botanical-mist-1080x1350.png"
+      },
+      "pages": [
+        { "role": "whats-in-box", "templateId": "whats-in-box" },
+        { "role": "trust-guarantee", "templateId": "trust-guarantee" }
+      ],
+      "slots": {
+        "hero_badge": "90 SOFT CHEWS",
+        "hero_headline": "PawVital Hip & Joint Support",
+        "spec_badge": "DAILY DOSAGE",
+        "spec_headline": "1 to 3 Chews by Weight",
+        "trust_badge": "NASC CERTIFIED",
+        "trust_headline": "Vet-Formulated Without Fillers",
+        "trust_cta": "Order 90-Count Jar"
+      },
+      "expectations": {
+        "maxP0AfterFix": 0,
+        "allowDropped": false,
+        "requirePaletteConsistency": true
+      }
+    },
+    {
+      "id": "general-01-saas-launch-banner",
+      "category": "general",
+      "mode": "single",
+      "templateId": "saas-banner",
+      "templateHtmlPath": "fixtures/templates/general/saas-banner.html",
+      "ratios": ["16:9", "1:1"],
+      "locale": "en",
+      "expectedCurrency": null,
+      "safeZone": "none",
+      "cutoutOverlay": false,
+      "brandKit": {
+        "name": "PulseMesh Cloud",
+        "primaryColor": "#0f172a",
+        "accentColor": "#38bdf8",
+        "fontFamily": "'Noto Sans SC', 'PingFang SC', sans-serif"
+      },
+      "assets": {
+        "sceneImage": "fixtures/images/scenes/dark-slate-1080x1920.png"
+      },
+      "slots": {
+        "badge": "RELEASE 2.4 · NOW LIVE",
+        "brand_name": "PULSEMESH CLOUD",
+        "headline": "Zero-Latency Edge Observability",
+        "subheadline": "Trace every API hop and isolate p99 spikes in real time.",
+        "cta": "Book Live Demo",
+        "disclaimer": "OpenTelemetry native · SOC2 Type II"
+      },
+      "expectations": {
+        "maxP0AfterFix": 0,
+        "allowDropped": false
+      }
+    },
+    {
+      "id": "general-02-tech-meetup-flyer",
+      "category": "general",
+      "mode": "single",
+      "templateId": "event-flyer",
+      "templateHtmlPath": "fixtures/templates/general/event-flyer.html",
+      "ratios": ["4:5", "9:16"],
+      "locale": "en",
+      "expectedCurrency": null,
+      "safeZone": "ig-reels",
+      "cutoutOverlay": false,
+      "brandKit": {
+        "name": "CraftGuild",
+        "primaryColor": "#18181b",
+        "accentColor": "#ec4899",
+        "fontFamily": "'Archivo Black', sans-serif"
+      },
+      "assets": {
+        "sceneImage": "fixtures/images/scenes/neon-grid-1080x1920.png"
+      },
+      "slots": {
+        "badge": "DESIGN SYSTEMS SUMMIT",
+        "headline": "Building Deterministic UI Pipelines",
+        "subheadline": "Talks, token workshops, and live portfolio critiques.",
+        "cta": "Reserve Free Seat",
+        "brand_name": "Hosted by CraftGuild"
+      },
+      "expectations": {
+        "maxP0AfterFix": 0,
+        "allowDropped": false
+      }
+    },
+    {
+      "id": "general-03-b2b-pricing-matrix",
+      "category": "general",
+      "mode": "single",
+      "templateId": "pricing-comparison",
+      "templateHtmlPath": "fixtures/templates/general/pricing-comparison.html",
+      "ratios": ["4:5", "1:1"],
+      "locale": "en",
+      "expectedCurrency": "USD",
+      "safeZone": "none",
+      "cutoutOverlay": false,
+      "brandKit": {
+        "name": "SeedStudio SaaS",
+        "primaryColor": "#1c1917",
+        "accentColor": "#1e293b",
+        "fontFamily": "'Noto Sans SC', 'PingFang SC', sans-serif"
+      },
+      "assets": {
+        "sceneImage": "fixtures/images/scenes/warm-concrete-1080.png"
+      },
+      "slots": {
+        "headline": "Transparent Studio Pricing",
+        "tier_basic": "Solo Creator · $29/mo · 100 renders/mo",
+        "tier_team": "Agency Team · $99/mo · 2,000 renders/mo",
+        "cta": "Compare All Features",
+        "disclaimer": "Annual billing saves 20%"
+      },
+      "expectations": {
+        "maxP0AfterFix": 0,
+        "allowDropped": false
+      }
+    },
+    {
+      "id": "general-04-editorial-quote-card",
+      "category": "general",
+      "mode": "single",
+      "templateId": "editorial-quote",
+      "templateHtmlPath": "fixtures/templates/refs/ref-04.html",
+      "ratios": ["1:1", "4:5"],
+      "locale": "en",
+      "expectedCurrency": null,
+      "safeZone": "none",
+      "cutoutOverlay": false,
+      "brandKit": {
+        "name": "Foundry Weekly",
+        "primaryColor": "#1c1917",
+        "accentColor": "#0f766e",
+        "fontFamily": "'Playfair Display', serif"
+      },
+      "assets": {
+        "sceneImage": "fixtures/images/scenes/studio-linen-1080.png"
+      },
+      "slots": {
+        "brand_name": "FOUNDRY WEEKLY",
+        "badge": "ESSAY NO. 18",
+        "headline": "Design Constraints Multiply Creative Output",
+        "body": "When layout geometry and typography tokens are enforced up front, teams ship 10x faster.",
+        "spec_highlight": "10x · FASTER SHIP",
+        "cta": "Read Full Essay",
+        "disclaimer": "Weekly product engineering dispatch"
+      },
+      "expectations": {
+        "maxP0AfterFix": 0,
+        "allowDropped": false
+      }
+    },
+    {
+      "id": "general-05-hiring-spotlight-card",
+      "category": "general",
+      "mode": "single",
+      "templateId": "saas-banner",
+      "templateHtmlPath": "fixtures/templates/general/saas-banner.html",
+      "ratios": ["1:1", "16:9"],
+      "locale": "en",
+      "expectedCurrency": null,
+      "safeZone": "none",
+      "cutoutOverlay": false,
+      "brandKit": {
+        "name": "Northstar AI",
+        "primaryColor": "#0f172a",
+        "accentColor": "#38bdf8",
+        "fontFamily": "'Noto Sans SC', 'PingFang SC', sans-serif"
+      },
+      "assets": {
+        "sceneImage": "fixtures/images/scenes/wood-desk-1920x1080.png"
+      },
+      "slots": {
+        "badge": "WE ARE HIRING · REMOTE",
+        "brand_name": "NORTHSTAR AI",
+        "headline": "Senior Staff Graphics Engineer",
+        "subheadline": "Own our headless Chromium canvas renderer and multilingual layout engine.",
+        "cta": "Apply in 3 Minutes",
+        "disclaimer": "Competitive equity + full benefits"
+      },
+      "expectations": {
+        "maxP0AfterFix": 0,
+        "allowDropped": false
+      }
+    },
+    {
+      "id": "general-06-workshop-checklist",
+      "category": "general",
+      "mode": "single",
+      "templateId": "event-flyer",
+      "templateHtmlPath": "fixtures/templates/general/event-flyer.html",
+      "ratios": ["9:16", "4:5"],
+      "locale": "en",
+      "expectedCurrency": null,
+      "safeZone": "tiktok",
+      "cutoutOverlay": false,
+      "brandKit": {
+        "name": "LaunchLab",
+        "primaryColor": "#18181b",
+        "accentColor": "#ec4899",
+        "fontFamily": "'Noto Sans SC', 'PingFang SC', sans-serif"
+      },
+      "assets": {
+        "sceneImage": "fixtures/images/scenes/dark-slate-1080x1920.png"
+      },
+      "slots": {
+        "badge": "LIVE WORKSHOP",
+        "headline": "5-Step Creative QA Checklist",
+        "subheadline": "Audit contrast, safe zones, currency tokens, and text fit before ad spend.",
+        "cta": "Download Playbook",
+        "brand_name": "LaunchLab Ops"
+      },
+      "expectations": {
+        "maxP0AfterFix": 0,
+        "allowDropped": false
+      }
+    },
+    {
+      "id": "i18n-01-de-compound-stress",
+      "category": "multilingual",
+      "mode": "single",
+      "templateId": "us-vs-them",
+      "templateHtmlPath": "fixtures/templates/matrix/us-vs-them.html",
+      "ratios": ["1:1", "4:5", "9:16"],
+      "locale": "de",
+      "expectedCurrency": "EUR",
+      "safeZone": "tiktok",
+      "cutoutOverlay": true,
+      "brandKit": {
+        "name": "Lumina Labor",
+        "primaryColor": "#0f172a",
+        "accentColor": "#f97316",
+        "fontFamily": "'Noto Sans SC', 'PingFang SC', sans-serif"
+      },
+      "assets": {
+        "subjectImage": "fixtures/images/subjects/serum-bottle-1080.png",
+        "sceneImage": "fixtures/images/scenes/studio-linen-1080.png"
+      },
+      "slots": {
+        "badge": "DERMATOLOGISCH GEPRÜFT",
+        "headline": "Hochkonzentrierte Vitamin-C-Pflegeformel",
+        "us_points": "WIR: Stabilisierte Wirkstoffkonzentration ohne Oxidationsverlust",
+        "them_points": "ANDERE: Schnell oxidierende Flaschen mit Füllstoffen",
+        "cta": "Jetzt entdecken",
+        "price": "44,90 €"
+      },
+      "expectations": {
+        "maxP0AfterFix": 0,
+        "allowDropped": false,
+        "currencyMatch": "EUR"
+      }
+    },
+    {
+      "id": "i18n-02-fr-punctuation-nbsp",
+      "category": "multilingual",
+      "mode": "single",
+      "templateId": "bold-hook-hero",
+      "templateHtmlPath": "fixtures/templates/matrix/bold-hook-hero.html",
+      "ratios": ["1:1", "4:5"],
+      "locale": "fr",
+      "expectedCurrency": "EUR",
+      "safeZone": "ig-reels",
+      "cutoutOverlay": true,
+      "brandKit": {
+        "name": "Altiplano Paris",
+        "primaryColor": "#0f766e",
+        "accentColor": "#f59e0b",
+        "fontFamily": "'Noto Sans SC', 'PingFang SC', sans-serif"
+      },
+      "assets": {
+        "subjectImage": "fixtures/images/subjects/coffee-bag-1080.png",
+        "sceneImage": "fixtures/images/scenes/marble-vanity-1080x1350.png"
+      },
+      "slots": {
+        "badge": "RÉCOLTE D'ALTITUDE",
+        "headline": "« Un café d'exception torréfié chaque mardi ! »",
+        "subheadline": "Notes d'orange sanguine et cacao : 18,50 € les 250 g.",
+        "cta": "Commander · 18,50 €",
+        "mobile_bonus": "Livraison neutre en carbone"
+      },
+      "expectations": {
+        "maxP0AfterFix": 0,
+        "allowDropped": false,
+        "currencyMatch": "EUR"
+      }
+    },
+    {
+      "id": "i18n-03-es-expansion-stress",
+      "category": "multilingual",
+      "mode": "single",
+      "templateId": "price-anchor",
+      "templateHtmlPath": "fixtures/templates/matrix/price-anchor.html",
+      "ratios": ["1:1", "4:5", "9:16"],
+      "locale": "es",
+      "expectedCurrency": "EUR",
+      "safeZone": "tiktok",
+      "cutoutOverlay": true,
+      "brandKit": {
+        "name": "Solaris España",
+        "primaryColor": "#9a3412",
+        "accentColor": "#f97316",
+        "fontFamily": "'Noto Sans SC', 'PingFang SC', sans-serif"
+      },
+      "assets": {
+        "subjectImage": "fixtures/images/subjects/sunscreen-tube-1080.png",
+        "sceneImage": "fixtures/images/scenes/pastel-terrazzo-1080.png"
+      },
+      "slots": {
+        "badge": "PROTECCIÓN DIARIA",
+        "headline": "¿Buscas protección solar invisible sin residuos blancos?",
+        "anchor_price": "Antes 34,00 €",
+        "price": "24,90 €",
+        "subheadline": "Fórmula ligera resistente al agua · 50 ml",
+        "cta": "¡Aprovecha la oferta!",
+        "disclaimer": "Envío gratuito en 24 horas"
+      },
+      "expectations": {
+        "maxP0AfterFix": 0,
+        "allowDropped": false,
+        "currencyMatch": "EUR"
+      }
+    },
+    {
+      "id": "i18n-04-ja-kinsoku-ko-variant",
+      "category": "multilingual",
+      "mode": "single",
+      "templateId": "feature-callout",
+      "templateHtmlPath": "fixtures/templates/matrix/feature-callout.html",
+      "ratios": ["1:1", "4:5"],
+      "locale": "ja",
+      "additionalLocales": ["ko"],
+      "expectedCurrency": "JPY",
+      "safeZone": "none",
+      "cutoutOverlay": true,
+      "brandKit": {
+        "name": "宇治茶舗",
+        "primaryColor": "#064e3b",
+        "accentColor": "#10b981",
+        "fontFamily": "'Noto Sans SC', 'PingFang SC', sans-serif"
+      },
+      "assets": {
+        "subjectImage": "fixtures/images/subjects/matcha-tin-1080.png",
+        "sceneImage": "fixtures/images/scenes/botanical-mist-1080x1350.png"
+      },
+      "slots": {
+        "headline": "宇治一番茶の深い旨味と香り（石臼挽き）",
+        "feature_1": "01・覆い下栽培28日の新芽のみ厳選使用",
+        "feature_2": "02・窒素充填缶で鮮度をしっかり密封保存",
+        "feature_3": "03・点茶にもラテにも合う濃厚なコク",
+        "cta": "今すぐ購入・¥3,980",
+        "brand_name": "宇治第一茶舗"
+      },
+      "koVariantSlots": {
+        "headline": "우지 첫물차의 깊은 감칠맛과 향",
+        "feature_1": "01 · 28일 차광 재배한 어린 찻잎만 엄선",
+        "feature_2": "02 · 질소 충전 캔으로 신선도를 완벽 밀봉",
+        "cta": "지금 구매하기"
+      },
+      "expectations": {
+        "maxP0AfterFix": 0,
+        "allowDropped": false,
+        "currencyMatch": "JPY"
+      }
+    },
+    {
+      "id": "i18n-05-zh-dense-cjk",
+      "category": "multilingual",
+      "mode": "single",
+      "templateId": "clean-hero",
+      "templateHtmlPath": "fixtures/templates/series/clean-hero.html",
+      "ratios": ["1:1", "4:5", "9:16"],
+      "locale": "zh",
+      "expectedCurrency": "CNY",
+      "safeZone": "tiktok",
+      "cutoutOverlay": true,
+      "brandKit": {
+        "name": "八号手冲壶",
+        "primaryColor": "#1c1917",
+        "accentColor": "#f59e0b",
+        "fontFamily": "'Noto Sans SC', 'PingFang SC', sans-serif"
+      },
+      "assets": {
+        "subjectImage": "fixtures/images/subjects/ceramic-kettle-1080.png",
+        "sceneImage": "fixtures/images/scenes/warm-concrete-1080.png"
+      },
+      "slots": {
+        "brand_name": "KETTLE 08 实验室",
+        "headline": "一度一控温，稳出细腻水流",
+        "subheadline": "900ml 食品级内胆 · 1200W 快速沸腾 · ¥599"
+      },
+      "expectations": {
+        "maxP0AfterFix": 0,
+        "allowDropped": false,
+        "currencyMatch": "CNY"
+      }
+    },
+    {
+      "id": "ref-01-skincare-hero-replication",
+      "category": "ref-replication",
+      "mode": "single",
+      "templateId": "ref-01",
+      "templateHtmlPath": "fixtures/templates/refs/ref-01.html",
+      "ratios": ["1:1", "4:5", "9:16"],
+      "locale": "en",
+      "expectedCurrency": "USD",
+      "safeZone": "tiktok",
+      "cutoutOverlay": true,
+      "brandKit": {
+        "name": "Lumina Lab",
+        "primaryColor": "#1c1917",
+        "accentColor": "#d97706",
+        "fontFamily": "'Playfair Display', serif"
+      },
+      "assets": {
+        "referenceImage": "fixtures/images/refs/ref-01-skincare-hero-1080.png",
+        "subjectImage": "fixtures/images/subjects/serum-bottle-1080.png"
+      },
+      "slots": {
+        "badge": "CLINICAL VITAMIN C",
+        "brand_name": "LUMINA LAB",
+        "headline": "Brighter Skin in 14 Days",
+        "subheadline": "20% stabilized L-ascorbic acid + ferulic complex for visibly even tone.",
+        "cta": "Shop Serum",
+        "price": "$48",
+        "disclaimer": "*Based on 64-subject instrumental corneometer study."
+      },
+      "expectations": {
+        "maxP0AfterFix": 0,
+        "allowDropped": false,
+        "requireZeroImportNotes": true
+      }
+    },
+    {
+      "id": "ref-02-saas-pricing-replication",
+      "category": "ref-replication",
+      "mode": "single",
+      "templateId": "ref-02",
+      "templateHtmlPath": "fixtures/templates/refs/ref-02.html",
+      "ratios": ["4:5", "1:1", "9:16"],
+      "locale": "en",
+      "expectedCurrency": "USD",
+      "safeZone": "tiktok",
+      "cutoutOverlay": false,
+      "brandKit": {
+        "name": "SeedStudio Cloud",
+        "primaryColor": "#0f172a",
+        "accentColor": "#38bdf8",
+        "fontFamily": "'Noto Sans SC', 'PingFang SC', sans-serif"
+      },
+      "assets": {
+        "referenceImage": "fixtures/images/refs/ref-02-saas-pricing-1080x1350.png"
+      },
+      "slots": {
+        "badge": "TEAM WORKFLOW PLANS",
+        "headline": "Ship 10x More Ad Variants",
+        "subheadline": "Lock brand typography, automate multi-ratio exports, and audit zero-overflow copy.",
+        "tier_starter": "Starter Studio · $49/mo · 300 exports/mo",
+        "tier_growth": "Growth Matrix · $149/mo · Unlimited matrix runs",
+        "cta": "Start 14-Day Free Trial",
+        "disclaimer": "Cancel anytime · SOC2 compliant"
+      },
+      "expectations": {
+        "maxP0AfterFix": 0,
+        "allowDropped": false,
+        "requireZeroImportNotes": true
+      }
+    },
+    {
+      "id": "ref-03-fitness-split-replication",
+      "category": "ref-replication",
+      "mode": "single",
+      "templateId": "ref-03",
+      "templateHtmlPath": "fixtures/templates/refs/ref-03.html",
+      "ratios": ["9:16", "4:5", "1:1"],
+      "locale": "en",
+      "expectedCurrency": "USD",
+      "safeZone": "ig-reels",
+      "cutoutOverlay": false,
+      "brandKit": {
+        "name": "Velvet Hydrate",
+        "primaryColor": "#18181b",
+        "accentColor": "#f97316",
+        "fontFamily": "'Noto Sans SC', 'PingFang SC', sans-serif"
+      },
+      "assets": {
+        "referenceImage": "fixtures/images/refs/ref-03-fitness-split-1080x1920.png"
+      },
+      "slots": {
+        "badge": "HYDRATION + ELECTROLYTES",
+        "headline": "Zero Sugar. Pure Recovery.",
+        "legacy_column": "LEGACY DRINKS · 34g added sugar · artificial dyes",
+        "ours_column": "VELVET HYDRATE · 1,000mg sea sodium · 0g sugar",
+        "cta": "Claim 20% Off Starter Pack",
+        "disclaimer": "30-day money-back guarantee · Ships within 24h"
+      },
+      "expectations": {
+        "maxP0AfterFix": 0,
+        "allowDropped": false,
+        "requireZeroImportNotes": true
+      }
+    },
+    {
+      "id": "ref-04-coffee-editorial-replication",
+      "category": "ref-replication",
+      "mode": "single",
+      "templateId": "ref-04",
+      "templateHtmlPath": "fixtures/templates/refs/ref-04.html",
+      "ratios": ["1:1", "4:5", "16:9"],
+      "locale": "en",
+      "expectedCurrency": "USD",
+      "safeZone": "tiktok",
+      "cutoutOverlay": false,
+      "brandKit": {
+        "name": "Altiplano Roasters",
+        "primaryColor": "#1c1917",
+        "accentColor": "#0f766e",
+        "fontFamily": "'Playfair Display', serif"
+      },
+      "assets": {
+        "referenceImage": "fixtures/images/refs/ref-04-coffee-editorial-1080.png"
+      },
+      "slots": {
+        "brand_name": "ALTIPLANO ROASTERS",
+        "badge": "ISSUE 04 · HUILA",
+        "headline": "High-Altitude Sweetness",
+        "body": "Hand-picked at 1,950 meters and small-batch roasted weekly for vibrant blood orange clarity.",
+        "spec_highlight": "250g · WHOLE BEAN · SCA 88.5",
+        "cta": "Subscribe & Save · $19",
+        "disclaimer": "Free carbon-neutral delivery"
+      },
+      "expectations": {
+        "maxP0AfterFix": 0,
+        "allowDropped": false,
+        "requireZeroImportNotes": true
+      }
+    },
+    {
+      "id": "ref-05-tech-spec-banner-replication",
+      "category": "ref-replication",
+      "mode": "single",
+      "templateId": "ref-05",
+      "templateHtmlPath": "fixtures/templates/refs/ref-05.html",
+      "ratios": ["16:9", "1:1", "9:16"],
+      "locale": "en",
+      "expectedCurrency": "USD",
+      "safeZone": "yt-shorts",
+      "cutoutOverlay": false,
+      "brandKit": {
+        "name": "Aero Pods Pro",
+        "primaryColor": "#111827",
+        "accentColor": "#22d3ee",
+        "fontFamily": "'Noto Sans SC', 'PingFang SC', sans-serif"
+      },
+      "assets": {
+        "referenceImage": "fixtures/images/refs/ref-05-tech-spec-banner-1920x1080.png"
+      },
+      "slots": {
+        "badge": "HYBRID ANC AUDIO",
+        "brand_name": "AERO PODS PRO",
+        "headline": "Silence the Commute.",
+        "subheadline": "48-hour battery life, dual-driver acoustic chamber, and -46dB adaptive noise cancellation.",
+        "spec_1": "48H Total Playback",
+        "spec_2": "-46dB Adaptive ANC",
+        "spec_3": "IPX5 Sweat & Rain",
+        "spec_4": "10 min Fast Charge = 5H",
+        "cta": "Pre-Order Now · $129",
+        "disclaimer": "2-year warranty · Ships worldwide"
+      },
+      "expectations": {
+        "maxP0AfterFix": 0,
+        "allowDropped": false,
+        "requireZeroImportNotes": true
+      }
+    }
+  ]
+}

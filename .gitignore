@@ -1,0 +1,35 @@
+# Dependencies (no trailing slash for symlinks/junctions)
+node_modules
+
+# Build outputs
+dist/
+dist-render/
+*.tsbuildinfo
+
+# Local runtime state & eval artifacts
+.seedstudio/
+eval-out/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+
+# Playwright & test outputs
+test-results/
+playwright-report/
+coverage/
+scripts/.e2e-audit.log
+
+# Logs & OS/Editor
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.zcodeignore
+
+# Env
+.env
+.env.local
+.env.*.local

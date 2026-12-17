@@ -1,0 +1,42 @@
+{
+  "name": "seedstudio-monorepo",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "onnxruntime-node",
+      "sharp",
+      "esbuild",
+      "better-sqlite3"
+    ]
+  },
+  "scripts": {
+    "build:engine": "corepack pnpm --filter @seedstudio/canvas-engine build",
+    "build": "corepack pnpm -r --if-present build",
+    "typecheck": "corepack pnpm -r --if-present typecheck",
+    "lint": "eslint .",
+    "depcruise": "depcruise --config .dependency-cruiser.cjs apps packages",
+    "test": "corepack pnpm -r --if-present test",
+    "test:unit": "corepack pnpm -r --if-present test",
+    "check": "corepack pnpm build:engine && corepack pnpm typecheck && corepack pnpm lint && corepack pnpm depcruise && corepack pnpm test",
+    "board": "tsx scripts/serve-board.ts",
+    "eval": "corepack pnpm --filter @seedstudio/cli eval"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^24.0.0",
+    "dependency-cruiser": "^18.9.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^4.1.12"
+  }
+}

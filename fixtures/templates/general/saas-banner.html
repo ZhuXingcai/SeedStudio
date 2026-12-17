@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>General — SaaS Launch Banner</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: 'Noto Sans SC', 'PingFang SC', sans-serif;
+    }
+    .canvas {
+      width: 100%;
+      height: 100%;
+      padding: 68px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    body[data-ratio="4:5"] .canvas { padding: 104px 72px 174px 72px; }
+    body[data-ratio="9:16"] .canvas { padding: 235px 160px 405px 60px; }
+    body[data-ratio="16:9"] .canvas { padding: 64px 96px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; }
+    .badge {
+      display: inline-block;
+      padding: 10px 18px;
+      background: #1e293b;
+      border: 2px solid #38bdf8;
+      border-radius: 999px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+    .brand { font-size: 22px; font-weight: 700; color: #94a3b8; }
+    .center { display: flex; flex-direction: column; gap: 22px; }
+    .headline { font-size: 72px; font-weight: 800; line-height: 1.06; color: #ffffff; }
+    body[data-ratio="16:9"] .headline { font-size: 84px; }
+    .subheadline { font-size: 28px; line-height: 1.45; color: #cbd5e1; max-width: 960px; }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    body[data-ratio="9:16"] .metrics { grid-template-columns: 1fr; }
+    .metric-card {
+      background: #1e293b;
+      border: 2px solid #334155;
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .m-val { font-size: 40px; font-weight: 800; color: #38bdf8; }
+    .m-lbl { font-size: 20px; color: #cbd5e1; }
+    .footer { display: flex; justify-content: space-between; align-items: center; }
+    .cta {
+      display: inline-block;
+      padding: 20px 42px;
+      background: #38bdf8;
+      color: #0f172a;
+      border-radius: 14px;
+      font-size: 26px;
+      font-weight: 800;
+    }
+    .note { font-size: 20px; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="topbar">
+      <div class="badge" data-slot="badge" data-slot-extras='{"role":"badge"}'>RELEASE 2.4 · NOW LIVE</div>
+      <div class="brand" data-slot="brand_name" data-slot-extras='{"role":"logo"}'>PULSEMESH CLOUD</div>
+    </div>
+    <div class="center">
+      <h1 class="headline" data-slot="headline" data-slot-extras='{"role":"headline","required":true}'>Zero-Latency Edge Observability</h1>
+      <div class="subheadline" data-slot="subheadline" data-slot-extras='{"role":"subheadline"}'>Trace every API hop, audit p99 latency spikes, and ship confidence to production.</div>
+    </div>
+    <div class="metrics">
+      <div class="metric-card" data-slot="metric_1" data-slot-extras='{"role":"spec"}'>
+        <div class="m-val">1.8 ms</div>
+        <div class="m-lbl">Global Ingestion</div>
+      </div>
+      <div class="metric-card" data-slot="metric_2" data-slot-extras='{"role":"spec"}'>
+        <div class="m-val">99.99%</div>
+        <div class="m-lbl">Uptime SLA</div>
+      </div>
+      <div class="metric-card" data-slot="metric_3" data-slot-extras='{"role":"spec"}'>
+        <div class="m-val">35+</div>
+        <div class="m-lbl">Edge Regions</div>
+      </div>
+    </div>
+    <div class="footer">
+      <div class="cta" data-slot="cta" data-slot-extras='{"role":"cta","required":true,"safeZone":"tiktok"}'>Book Live Demo</div>
+      <div class="note" data-slot="disclaimer" data-slot-extras='{"role":"disclaimer"}' data-ratio-rule="hide:9:16">No credit card required · OpenTelemetry native</div>
+    </div>
+  </div>
+</body>
+</html>

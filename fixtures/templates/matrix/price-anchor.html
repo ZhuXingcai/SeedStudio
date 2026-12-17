@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Matrix — Price Anchor</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #fffbeb;
+      color: #1c1917;
+      font-family: 'Noto Sans SC', 'PingFang SC', sans-serif;
+    }
+    .canvas {
+      width: 100%;
+      height: 100%;
+      padding: 64px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    body[data-ratio="4:5"] .canvas { padding: 104px 72px 174px 72px; }
+    body[data-ratio="9:16"] .canvas { padding: 235px 160px 405px 60px; }
+    body[data-ratio="16:9"] .canvas { padding: 52px 96px; }
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 10px 22px;
+      background: #b91c1c;
+      color: #ffffff;
+      border-radius: 999px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .headline { font-size: 58px; font-weight: 800; line-height: 1.08; color: #1c1917; }
+    .split {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 32px;
+      flex: 1;
+    }
+    body[data-ratio="9:16"] .split { flex-direction: column; justify-content: center; gap: 36px; }
+    .price-panel {
+      flex: 1;
+      background: #ffffff;
+      border: 2px solid #f59e0b;
+      border-radius: 22px;
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    body[data-ratio="9:16"] .price-panel { flex: 0 0 auto; width: 100%; padding: 40px 34px; }
+    .anchor { font-size: 26px; color: #78716c; text-decoration: line-through; }
+    .now-price { font-size: 64px; font-weight: 800; color: #b91c1c; }
+    .per-day { font-size: 24px; font-weight: 700; color: #1c1917; }
+    .hero-box {
+      width: 340px;
+      height: 360px;
+      background: #fef3c7;
+      border: 2px solid #fcd34d;
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    body[data-ratio="9:16"] .hero-box { width: 100%; height: 480px; }
+    .hero-img { width: 260px; height: 300px; object-fit: contain; }
+    .footer { display: flex; justify-content: space-between; align-items: center; }
+    .cta {
+      display: inline-block;
+      padding: 20px 38px;
+      background: #1c1917;
+      color: #ffffff;
+      border-radius: 14px;
+      font-size: 26px;
+      font-weight: 800;
+    }
+    .disclaimer { font-size: 18px; color: #78716c; }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="badge" data-slot="badge" data-slot-extras='{"role":"badge"}'>BUNDLE VALUE OFFER</div>
+    <h1 class="headline" data-slot="headline" data-slot-extras='{"role":"headline","required":true}'>Less Than One Latte Per Day</h1>
+    <div class="split">
+      <div class="price-panel">
+        <div class="anchor" data-slot="anchor_price" data-slot-extras='{"role":"price"}'>Regularly $64.00</div>
+        <div class="now-price" data-slot="price" data-slot-extras='{"role":"price","required":true,"safeZone":"tiktok"}'>$39.00</div>
+        <div class="per-day" data-slot="subheadline" data-slot-extras='{"role":"subheadline"}'>30-day supply · $1.30 per serving</div>
+      </div>
+      <div class="hero-box">
+        <img
+          class="hero-img"
+          data-slot="hero_image"
+          data-slot-extras='{"role":"hero-image","required":true,"preserveCutout":true,"contactShadow":true}'
+          width="260"
+          height="300"
+          alt="Bundle Cutout"
+          src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27260%27%20height%3D%27300%27%20viewBox%3D%270%200%20260%20300%27%3E%3Crect%20x%3D%2755%27%20y%3D%2740%27%20width%3D%27150%27%20height%3D%27220%27%20rx%3D%2722%27%20fill%3D%27%239f1239%27/%3E%3Crect%20x%3D%2772%27%20y%3D%2790%27%20width%3D%27116%27%20height%3D%27128%27%20rx%3D%2710%27%20fill%3D%27%23fff1f2%27/%3E%3C/svg%3E"
+        />
+      </div>
+    </div>
+    <div class="footer">
+      <div class="cta" data-slot="cta" data-slot-extras='{"role":"cta","required":true,"safeZone":"tiktok"}'>Claim Bundle Now</div>
+      <div class="disclaimer" data-slot="disclaimer" data-slot-extras='{"role":"disclaimer"}' data-ratio-rule="hide:9:16">30-day empty-tub guarantee</div>
+    </div>
+  </div>
+</body>
+</html>

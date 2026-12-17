@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Ref 04 — Coffee Editorial</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #faf7f2;
+      color: #1c1917;
+      font-family: 'Noto Sans SC', 'PingFang SC', sans-serif;
+    }
+    .canvas {
+      width: 100%;
+      height: 100%;
+      padding: 68px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    body[data-ratio="4:5"] .canvas { padding: 104px 72px 174px 72px; }
+    body[data-ratio="9:16"] .canvas { padding: 235px 160px 405px 60px; }
+    body[data-ratio="16:9"] .canvas { padding: 52px 96px; }
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #d6d3d1;
+    }
+    .brand { font-size: 24px; font-weight: 800; letter-spacing: 3px; color: #0f766e; }
+    .issue { font-size: 20px; font-weight: 700; color: #57534e; }
+    .main-row {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 40px;
+      flex: 1;
+    }
+    body[data-ratio="9:16"] .main-row {
+      flex-direction: column;
+      justify-content: center;
+      gap: 36px;
+    }
+    .copy { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+    body[data-ratio="9:16"] .copy { flex: 0 0 auto; width: 100%; }
+    .headline {
+      font-family: 'Playfair Display', serif;
+      font-size: 62px;
+      font-weight: 700;
+      line-height: 1.08;
+      color: #1c1917;
+    }
+    .body { font-size: 26px; line-height: 1.48; color: #44403c; }
+    .stat-card {
+      width: 320px;
+      height: 390px;
+      background: #0f766e;
+      border-radius: 20px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      padding: 28px;
+      flex-shrink: 0;
+    }
+    body[data-ratio="4:5"] .stat-card { height: 580px; }
+    body[data-ratio="9:16"] .stat-card { width: 100%; height: 340px; }
+    .stat-big { font-size: 60px; font-weight: 800; color: #ffffff; }
+    .stat-sub { font-size: 22px; color: #ccfbf1; }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+    .cta {
+      display: inline-block;
+      padding: 18px 34px;
+      background: #0f766e;
+      color: #ffffff;
+      border-radius: 12px;
+      font-size: 25px;
+      font-weight: 700;
+    }
+    .note { font-size: 20px; color: #57534e; }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="masthead">
+      <div class="brand" data-slot="brand_name" data-slot-extras='{"role":"logo"}'>ALTIPLANO ROASTERS</div>
+      <div class="issue" data-slot="badge" data-slot-extras='{"role":"badge"}'>ISSUE 04 · HUILA</div>
+    </div>
+    <div class="main-row">
+      <div class="copy">
+        <h1 class="headline" data-slot="headline" data-slot-extras='{"role":"headline","required":true}'>High-Altitude Sweetness</h1>
+        <div class="body" data-slot="body" data-slot-extras='{"role":"body"}'>Hand-picked at 1,950 meters and small-batch roasted weekly for vibrant blood orange clarity.</div>
+      </div>
+      <div class="stat-card" data-slot="spec_highlight" data-slot-extras='{"role":"spec"}'>
+        <div class="stat-big">250g</div>
+        <div class="stat-sub">WHOLE BEAN · SCA 88.5</div>
+      </div>
+    </div>
+    <div class="footer">
+      <div class="cta" data-slot="cta" data-slot-extras='{"role":"cta","required":true,"safeZone":"tiktok"}'>Subscribe &amp; Save · $19</div>
+      <div class="note" data-slot="disclaimer" data-slot-extras='{"role":"disclaimer"}' data-ratio-rule="hide:9:16">Free carbon-neutral delivery</div>
+    </div>
+  </div>
+</body>
+</html>

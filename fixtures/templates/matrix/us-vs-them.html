@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Matrix — Us vs Them</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: 'Noto Sans SC', 'PingFang SC', sans-serif;
+    }
+    .canvas {
+      width: 100%;
+      height: 100%;
+      padding: 64px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    body[data-ratio="4:5"] .canvas { padding: 104px 72px 174px 72px; }
+    body[data-ratio="9:16"] .canvas { padding: 235px 160px 405px 60px; }
+    body[data-ratio="16:9"] .canvas { padding: 52px 96px; }
+    .top { display: flex; flex-direction: column; gap: 14px; }
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 8px 20px;
+      background: #38bdf8;
+      color: #0f172a;
+      border-radius: 999px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .headline { font-size: 58px; font-weight: 800; line-height: 1.08; color: #ffffff; }
+    body[data-ratio="9:16"] .headline { font-size: 64px; }
+    .middle {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 28px;
+      flex: 1;
+    }
+    body[data-ratio="9:16"] .middle { flex-direction: column; justify-content: center; gap: 28px; }
+    .hero-box {
+      width: 340px;
+      height: 380px;
+      background: #1e293b;
+      border: 2px solid #334155;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    body[data-ratio="9:16"] .hero-box { width: 100%; height: 420px; }
+    .hero-img { width: 280px; height: 320px; object-fit: contain; }
+    .compare-col { flex: 1; display: flex; flex-direction: column; gap: 18px; width: 100%; }
+    body[data-ratio="9:16"] .compare-col { flex: 0 0 auto; gap: 20px; }
+    .card-us {
+      background: #064e3b;
+      border: 2px solid #34d399;
+      border-radius: 18px;
+      padding: 24px;
+      font-size: 24px;
+      line-height: 1.45;
+      color: #ecfdf5;
+    }
+    .card-them {
+      background: #27272a;
+      border: 2px solid #f87171;
+      border-radius: 18px;
+      padding: 24px;
+      font-size: 24px;
+      line-height: 1.45;
+      color: #fecaca;
+    }
+    .bottom { display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    .cta {
+      display: inline-block;
+      padding: 18px 36px;
+      background: #f97316;
+      color: #0f172a;
+      border-radius: 14px;
+      font-size: 26px;
+      font-weight: 800;
+    }
+    .price { font-size: 28px; font-weight: 800; color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="top">
+      <div class="badge" data-slot="badge" data-slot-extras='{"role":"badge"}'>SIDE-BY-SIDE PROOF</div>
+      <h1 class="headline" data-slot="headline" data-slot-extras='{"role":"headline","required":true,"maxChars":34}'>Why Switch From Ordinary Drops?</h1>
+    </div>
+    <div class="middle">
+      <div class="hero-box">
+        <img
+          class="hero-img"
+          data-slot="hero_image"
+          data-slot-extras='{"role":"hero-image","required":true,"preserveCutout":true,"contactShadow":true}'
+          width="280"
+          height="320"
+          alt="Product Cutout"
+          src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27280%27%20height%3D%27320%27%20viewBox%3D%270%200%20280%20320%27%3E%3Crect%20x%3D%2770%27%20y%3D%2736%27%20width%3D%27140%27%20height%3D%27248%27%20rx%3D%2720%27%20fill%3D%27%23d97706%27/%3E%3Crect%20x%3D%2786%27%20y%3D%2788%27%20width%3D%27108%27%20height%3D%27144%27%20rx%3D%278%27%20fill%3D%27%23fffbeb%27/%3E%3C/svg%3E"
+        />
+      </div>
+      <div class="compare-col">
+        <div class="card-us" data-slot="us_points" data-slot-extras='{"role":"comparison","required":true}'>US: 20% stabilized active · pH 3.2 · Airless amber seal</div>
+        <div class="card-them" data-slot="them_points" data-slot-extras='{"role":"comparison","required":true}'>THEM: Oxidizes in 2 weeks · Diluted filler · Sticky finish</div>
+      </div>
+    </div>
+    <div class="bottom">
+      <div class="cta" data-slot="cta" data-slot-extras='{"role":"cta","required":true,"safeZone":"tiktok"}'>Upgrade Routine</div>
+      <div class="price" data-slot="price" data-slot-extras='{"role":"price","safeZone":"tiktok"}' data-ratio-rule="hide:16:9">USD 48</div>
+    </div>
+  </div>
+</body>
+</html>
