@@ -79,6 +79,7 @@ export function CreateBatchModal({
 }: CreateBatchModalProps) {
   const zh = lang === 'zh';
   const [mode, setMode] = useState<BatchMode>('matrix');
+  const [templateGroup, setTemplateGroup] = useState<'all' | 'marketplace' | 'dtc' | 'ads'>('all');
   const [renderMode, setRenderMode] = useState<BatchRenderMode>('native-html');
   const [selectedTemplates, setSelectedTemplates] = useState<string[]>(() =>
     defaultTemplatesForMode(templates, 'matrix'),
@@ -106,6 +107,22 @@ export function CreateBatchModal({
   const [localError, setLocalError] = useState<string | null>(null);
 
   const modeTemplates = templates.filter((t) => t.mode === mode || t.mode === 'both');
+  const visibleTemplates =
+    mode === 'series' || templateGroup === 'all'
+      ? modeTemplates
+      : modeTemplates.filter((t) => {
+          if (templateGroup === 'marketplace') {
+            return t.category === 'marketplace' || t.category === 'pdp-detail';
+          }
+          if (templateGroup === 'dtc') {
+            return t.category === 'dtc-storefront';
+          }
+          return (
+            t.category !== 'marketplace' &&
+            t.category !== 'pdp-detail' &&
+            t.category !== 'dtc-storefront'
+          );
+        });
   const effectiveSelectedTemplates =
     selectedTemplates.length > 0
       ? selectedTemplates.filter((id) => modeTemplates.some((t) => t.id === id))
@@ -423,8 +440,32 @@ export function CreateBatchModal({
                 </button>
               </div>
 
+              {mode === 'matrix' ? (
+                <div className="rb-chip-row">
+                  <span className="rb-field-label">{zh ? '场景分类' : 'Scenario'}</span>
+                  {(
+                    [
+                      ['all', '全部框架 (17)', 'All (17)'],
+                      ['marketplace', '平台电商 · 主图/SKU/详情', 'Marketplace & PDP'],
+                      ['dtc', '独立站 · 首屏/分屏/Bento', 'DTC Storefront'],
+                      ['ads', '效果投流广告', 'Performance Ads'],
+                    ] as const
+                  ).map(([key, labelZh, labelEn]) => (
+                    <button
+                      key={key}
+                      type="button"
+                      className={`rb-chip ${templateGroup === key ? 'is-active' : ''}`}
+                      disabled={disabled}
+                      onClick={() => setTemplateGroup(key)}
+                    >
+                      {zh ? labelZh : labelEn}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+
               <div className="rb-chip-row" data-testid="create-template-chips">
-                {modeTemplates.map((tpl) => {
+                {visibleTemplates.map((tpl) => {
                   const active = effectiveSelectedTemplates.includes(tpl.id);
                   return (
                     <button

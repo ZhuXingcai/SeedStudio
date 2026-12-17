@@ -1,4 +1,6 @@
 import type { SeriesRole, TemplateBlueprint, TemplateMode } from '../schemas/template.js';
+import { DTC_FRAMEWORKS } from './dtc.js';
+import { MARKETPLACE_FRAMEWORKS } from './marketplace.js';
 import { MATRIX_FRAMEWORKS } from './matrix.js';
 import { SERIES_FRAMEWORKS } from './series.js';
 
@@ -13,6 +15,13 @@ export const STARTER_TEMPLATE_IDS = [
   'bundle-value',
   'checklist-reasons',
   'stat-shock',
+  'marketplace-main-hero',
+  'marketplace-sku-matrix',
+  'pdp-ingredient-anatomy',
+  'pdp-long-story',
+  'dtc-hero-banner',
+  'dtc-editorial-split',
+  'dtc-bento-grid',
   'clean-hero',
   'lifestyle-banner',
   'spec-table',
@@ -25,6 +34,8 @@ export type StarterTemplateId = (typeof STARTER_TEMPLATE_IDS)[number];
 
 export const BUILTIN_FRAMEWORKS: readonly TemplateBlueprint[] = [
   ...MATRIX_FRAMEWORKS,
+  ...MARKETPLACE_FRAMEWORKS,
+  ...DTC_FRAMEWORKS,
   ...SERIES_FRAMEWORKS,
 ];
 

@@ -291,117 +291,139 @@ const featureCallout = makeBlueprint(
     'Feature Callout',
     `
     .stage {
-      background: radial-gradient(circle at 50% 42%, #ffffff 0%, var(--brand-surface, #f5f0e6) 72%, #e9e0d2 100%);
+      background: linear-gradient(155deg, #f7f4ee 0%, #efe9de 100%);
+      gap: 28px;
     }
-    .headline {
-      font-family: var(--font-display, 'Archivo Black', 'Noto Sans SC', sans-serif);
-      font-size: 60px;
-      line-height: 1.08;
-      letter-spacing: -0.02em;
-      color: var(--brand-text, #0f172a);
-      text-align: center;
-    }
-    .body-layout {
+    .fc-grid {
       flex: 1;
       min-height: 0;
       display: grid;
-      grid-template-columns: 1fr 1.12fr 1fr;
-      gap: 24px;
-      align-items: center;
+      grid-template-columns: 0.96fr 1.04fr;
+      gap: 40px;
+      align-items: stretch;
     }
-    .hero-box {
-      height: 100%;
-      min-height: 240px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      padding: 12px;
-    }
-    .hero-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      filter: drop-shadow(0 20px 28px rgba(15, 23, 42, 0.16));
-    }
-    .callout-col {
+    .fc-copy {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      justify-content: space-between;
+      gap: 20px;
+      min-width: 0;
     }
-    .callout-card {
-      background: #ffffff;
-      border: 1.5px solid rgba(15, 23, 42, 0.10);
-      border-left: 6px solid var(--brand-primary, #2563eb);
-      border-radius: 18px;
-      padding: 20px 22px;
+    .headline {
+      font-family: var(--font-display, 'Playfair Display', 'Noto Serif SC', Georgia, serif);
+      font-size: 62px;
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      color: var(--brand-text, #141517);
+      text-align: left;
+    }
+    .callout-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid rgba(20, 21, 23, 0.16);
+    }
+    .callout-item {
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      align-items: baseline;
+      gap: 14px;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(20, 21, 23, 0.14);
+    }
+    .callout-idx {
+      font-family: ui-monospace, monospace;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--brand-primary, #245a46);
+    }
+    .callout-text {
       font-size: 24px;
-      font-weight: 600;
-      line-height: 1.3;
-      color: var(--brand-text, #0f172a);
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+      font-weight: 500;
+      line-height: 1.32;
+      color: var(--brand-text, #1c1d20);
     }
     .cta-row {
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       flex-shrink: 0;
     }
     .cta-btn {
       border-radius: 999px;
-      padding: 20px 44px;
-      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.18);
+      padding: 18px 40px;
+      font-size: 24px;
+      background: var(--brand-text, #141517);
+      color: #ffffff;
+      letter-spacing: 0.02em;
     }
-    body[data-ratio="4:5"] .headline {
-      text-align: left;
-      font-size: 66px;
-    }
-    body[data-ratio="4:5"] .body-layout {
-      grid-template-columns: 1.02fr 0.98fr;
-      grid-template-rows: auto auto;
-      gap: 22px 26px;
+    .hero-box {
+      height: 100%;
+      min-height: 260px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #e7e0d3;
+      display: flex;
       align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 24px 48px -18px rgba(20, 21, 23, 0.22);
     }
-    body[data-ratio="4:5"] .callout-col-a { grid-column: 1; grid-row: 1; }
-    body[data-ratio="4:5"] .callout-col-b { grid-column: 1; grid-row: 2; }
-    body[data-ratio="4:5"] .hero-box { grid-column: 2; grid-row: 1 / span 2; height: 100%; }
-    body[data-ratio="4:5"] .cta-row { justify-content: flex-start; }
-    body[data-ratio="9:16"] .body-layout {
+    .hero-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    body[data-ratio="1:1"] .headline { font-size: 54px; }
+    body[data-ratio="1:1"] .callout-item { padding: 13px 0; }
+    body[data-ratio="1:1"] .callout-text { font-size: 22px; }
+    body[data-ratio="9:16"] .fc-grid {
       grid-template-columns: 1fr;
-      grid-template-rows: 1.15fr auto auto;
-      gap: 18px;
+      grid-template-rows: 1.05fr 0.95fr;
+      gap: 28px;
     }
     body[data-ratio="9:16"] .hero-box { order: -1; }
-    @media (aspect-ratio: 4/5) {
-      .headline { text-align: left; font-size: 66px; }
-      .body-layout { grid-template-columns: 1.02fr 0.98fr; grid-template-rows: auto auto; gap: 22px 26px; }
-      .callout-col-a { grid-column: 1; grid-row: 1; }
-      .callout-col-b { grid-column: 1; grid-row: 2; }
-      .hero-box { grid-column: 2; grid-row: 1 / span 2; height: 100%; }
-      .cta-row { justify-content: flex-start; }
+    body[data-ratio="9:16"] .headline { font-size: 62px; }
+    body[data-ratio="16:9"] .fc-grid {
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 56px;
     }
+    body[data-ratio="16:9"] .headline { font-size: 64px; }
     @media (aspect-ratio: 9/16) {
-      .body-layout { grid-template-columns: 1fr; grid-template-rows: 1.15fr auto auto; gap: 18px; }
+      .fc-grid { grid-template-columns: 1fr; grid-template-rows: 1.05fr 0.95fr; gap: 28px; }
       .hero-box { order: -1; }
     }
     `,
     `<div class="stage">
-      <h1 class="headline" data-slot="headline" data-slot-extras='{"role":"headline","required":true,"maxChars":36}'>Engineered for Everyday Performance</h1>
-      <div class="body-layout">
-        <div class="callout-col callout-col-a">
-          <div class="callout-card" data-slot="callout_1" data-slot-extras='{"role":"body","required":true}'>Featherlight 180g frame</div>
-          <div class="callout-card" data-slot="callout_2" data-slot-extras='{"role":"body","required":true}'>Fast USB-C 20-min charge</div>
+      <div class="fc-grid">
+        <div class="fc-copy">
+          <h1 class="headline" data-slot="headline" data-slot-extras='{"role":"headline","required":true,"maxChars":36}'>Engineered for Everyday Performance</h1>
+          <div class="callout-list">
+            <div class="callout-item">
+              <span class="callout-idx">01</span>
+              <div class="callout-text" data-slot="callout_1" data-slot-extras='{"role":"body","required":true}'>Featherlight 180g frame</div>
+            </div>
+            <div class="callout-item">
+              <span class="callout-idx">02</span>
+              <div class="callout-text" data-slot="callout_2" data-slot-extras='{"role":"body","required":true}'>Fast USB-C 20-min charge</div>
+            </div>
+            <div class="callout-item">
+              <span class="callout-idx">03</span>
+              <div class="callout-text" data-slot="callout_3" data-slot-extras='{"role":"body","required":true}'>IPX7 waterproof seal</div>
+            </div>
+            <div class="callout-item" data-ratio-rule="hide:9:16">
+              <span class="callout-idx">04</span>
+              <div class="callout-text" data-slot="callout_4" data-ratio-rule="hide:9:16" data-slot-extras='{"role":"body"}'>2-year replacement warranty</div>
+            </div>
+          </div>
+          <div class="cta-row">
+            <div class="cta-btn" data-slot="cta" data-slot-extras='{"role":"cta"}'>Explore Specs</div>
+          </div>
         </div>
         <div class="hero-box">
           <img data-slot="hero_image" data-slot-extras='{"role":"hero-image","required":true,"preserveCutout":true,"contactShadow":true}' alt="Product hero" />
         </div>
-        <div class="callout-col callout-col-b">
-          <div class="callout-card" data-slot="callout_3" data-slot-extras='{"role":"body","required":true}'>IPX7 waterproof seal</div>
-          <div class="callout-card" data-slot="callout_4" data-ratio-rule="hide:9:16" data-slot-extras='{"role":"body"}'>2-year replacement warranty</div>
-        </div>
-      </div>
-      <div class="cta-row">
-        <div class="cta-btn" data-slot="cta" data-slot-extras='{"role":"cta"}'>Explore Specs</div>
       </div>
     </div>`,
   ),
@@ -777,92 +799,175 @@ const priceAnchor = makeBlueprint(
     'Price Anchor',
     `
     .stage {
-      background: radial-gradient(circle at 50% 44%, #ffffff 0%, var(--brand-surface, #f8fafc) 78%, #ece7df 100%);
+      background: linear-gradient(160deg, #f6f1e8 0%, #ebe3d5 100%);
+      gap: 24px;
     }
-    .top { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
-    .headline {
-      font-family: var(--font-display, 'Archivo Black', 'Noto Sans SC', sans-serif);
-      font-size: 56px;
-      line-height: 1.10;
-      letter-spacing: -0.02em;
-      color: var(--brand-text, #0f172a);
-    }
-    .hero-wrap {
-      flex: 1;
-      min-height: 180px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .hero-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      filter: drop-shadow(0 18px 26px rgba(15, 23, 42, 0.16));
-    }
-    .offer-bar {
-      background: linear-gradient(90deg, #0f172a 0%, #1e293b 100%);
-      color: #ffffff;
-      border-radius: 24px;
-      padding: 26px 32px;
-      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.18);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-    .prices { display: flex; align-items: baseline; gap: 18px; }
-    .orig-price {
-      font-size: 32px;
-      text-decoration: line-through;
-      color: #cbd5e1;
-    }
-    .promo-price {
-      font-family: var(--font-display, 'Archivo Black', 'Noto Sans SC', sans-serif);
-      font-size: 56px;
-      color: #ffffff;
-    }
-    .discount-pill {
-      background: #dc2626;
-      color: #ffffff;
-      padding: 10px 20px;
-      border-radius: 12px;
-      font-size: 26px;
-      font-weight: 700;
-    }
-    .bottom {
+    .pa-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(20, 21, 23, 0.14);
     }
-    body[data-ratio="16:9"] .headline { font-size: 46px; }
-    body[data-ratio="16:9"] .promo-price { font-size: 48px; }
-    @media (min-aspect-ratio: 16/9) {
-      .headline { font-size: 46px; }
-      .promo-price { font-size: 48px; }
+    .eyebrow-badge {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--brand-primary, #245a46);
+    }
+    .discount-stamp {
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--brand-accent, #c84b24);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .pa-main {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 36px;
+      align-items: stretch;
+    }
+    .hero-wrap {
+      position: relative;
+      height: 100%;
+      min-height: 220px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 48%, #f4efe6 0%, #e5ddd0 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      box-shadow: 0 22px 44px -18px rgba(20, 21, 23, 0.24);
+    }
+    .hero-wrap .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .hero-wrap .hero-fg {
+      position: relative;
+      z-index: 1;
+      max-width: 82%;
+      max-height: 88%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 22px 28px rgba(24, 18, 12, 0.30));
+    }
+    .pa-editorial {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 8px 0;
+    }
+    .headline {
+      font-family: Georgia, 'Noto Serif SC', 'Songti SC', serif;
+      font-size: 58px;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--brand-text, #141517);
+    }
+    .price-lockup {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 24px 0;
+      border-top: 1px solid rgba(20, 21, 23, 0.14);
+      border-bottom: 1px solid rgba(20, 21, 23, 0.14);
+    }
+    .prices {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+    }
+    .promo-price {
+      font-family: Georgia, 'Noto Serif SC', 'Songti SC', serif;
+      font-size: 86px;
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: -0.025em;
+      color: var(--brand-text, #141517);
+    }
+    .orig-price {
+      font-size: 32px;
+      font-weight: 500;
+      text-decoration: line-through;
+      color: var(--brand-muted, #78716c);
+    }
+    .bottom {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .cta-btn {
+      border-radius: 999px;
+      padding: 18px 42px;
+      font-size: 24px;
+      background: var(--brand-text, #141517);
+      color: #ffffff;
+    }
+    body[data-ratio="4:5"] .pa-main,
+    body[data-ratio="9:16"] .pa-main {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1.15fr auto;
+      gap: 24px;
+    }
+    body[data-ratio="4:5"] .headline { font-size: 54px; }
+    body[data-ratio="4:5"] .promo-price { font-size: 76px; }
+    body[data-ratio="4:5"] .pa-editorial { gap: 16px; }
+    body[data-ratio="4:5"] .price-lockup {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+    }
+    body[data-ratio="9:16"] .headline { font-size: 60px; }
+    body[data-ratio="16:9"] .headline { font-size: 62px; }
+    @media (aspect-ratio: 4/5) {
+      .pa-main { grid-template-columns: 1fr; grid-template-rows: 1.15fr auto; gap: 24px; }
+      .price-lockup { flex-direction: row; align-items: center; justify-content: space-between; padding: 18px 0; }
+    }
+    @media (aspect-ratio: 9/16) {
+      .pa-main { grid-template-columns: 1fr; grid-template-rows: 1.15fr auto; gap: 24px; }
     }
     `,
     `<div class="stage">
-      <div class="top">
-        <div class="badge-pill" data-slot="badge" data-slot-extras='{"role":"badge"}'>LIMITED OFFER</div>
-        <h1 class="headline" data-slot="headline" data-slot-extras='{"role":"headline","required":true,"maxChars":34}'>Studio Desk Lamp Pro</h1>
+      <div class="pa-top">
+        <div class="eyebrow-badge" data-slot="badge" data-slot-extras='{"role":"badge"}'>LIMITED OFFER</div>
+        <div class="discount-stamp" data-slot="discount_badge" data-slot-extras='{"role":"badge","required":true}'>SAVE 38%</div>
       </div>
-      <div class="hero-wrap">
-        <img data-slot="hero_image" data-slot-extras='{"role":"hero-image","required":true,"preserveCutout":true,"contactShadow":true}' alt="Offer product" />
-      </div>
-      <div class="offer-bar">
-        <div class="prices">
-          <div class="orig-price" data-slot="original_price" data-slot-extras='{"role":"price","required":true}'>$129</div>
-          <div class="promo-price" data-slot="promo_price" data-slot-extras='{"role":"price","required":true}'>$79</div>
+      <div class="pa-main">
+        <div class="hero-wrap">
+          <img class="hero-bg" data-slot="scene_bg" data-slot-extras='{"role":"hero-image"}' alt="Offer backdrop" />
+          <img class="hero-fg" data-slot="hero_image" data-slot-extras='{"role":"hero-image","required":true,"preserveCutout":true,"contactShadow":true}' alt="Offer product" />
         </div>
-        <div class="discount-pill" data-slot="discount_badge" data-slot-extras='{"role":"badge","required":true}'>SAVE 38%</div>
-      </div>
-      <div class="bottom">
-        <div class="cta-btn" data-slot="cta" data-slot-extras='{"role":"cta","required":true}'>Get Deal</div>
-        <div class="disclaimer-line" data-slot="disclaimer" data-slot-extras='{"role":"disclaimer"}'></div>
+        <div class="pa-editorial">
+          <h1 class="headline" data-slot="headline" data-slot-extras='{"role":"headline","required":true,"maxChars":34}'>Studio Desk Lamp Pro</h1>
+          <div class="price-lockup">
+            <div class="prices">
+              <div class="promo-price" data-slot="promo_price" data-slot-extras='{"role":"price","required":true}'>$79</div>
+              <div class="orig-price" data-slot="original_price" data-slot-extras='{"role":"price","required":true}'>$129</div>
+            </div>
+            <div class="cta-btn" data-slot="cta" data-slot-extras='{"role":"cta","required":true}'>Get Deal</div>
+          </div>
+          <div class="bottom">
+            <div class="disclaimer-line" data-slot="disclaimer" data-slot-extras='{"role":"disclaimer"}'></div>
+          </div>
+        </div>
       </div>
     </div>`,
   ),
@@ -873,6 +978,7 @@ const priceAnchor = makeBlueprint(
       sampleText: 'Studio Desk Lamp Pro',
       placeholderMarkers: ['[Offer Headline]'],
     }),
+    makeSlot('scene_bg', 'image', 'hero-image'),
     makeSlot('hero_image', 'image', 'hero-image', { required: true, preserveCutout: true, contactShadow: true }),
     makeSlot('original_price', 'text', 'price', { required: true, sampleText: '$129' }),
     makeSlot('promo_price', 'text', 'price', { required: true, sampleText: '$79' }),

@@ -38,7 +38,7 @@
 | `seedstudio brand upsert` | Create or update a BrandKit (palette, typography, forbidden words, disclaimers) | `--name <name>`, `--primary`, `--accent`, `--font`, `--json` |
 | `seedstudio subject register` | Register a product/subject image with optional local `@imgly` cutout | `--name <name>`, `--image <path>`, `--no-cutout`, `--brand`, `--json` |
 | `seedstudio template register` | Register `data-slot` HTML into `TemplateBlueprint` across `1:1/4:5/9:16/16:9` | `--html <path>`, `--ratios`, `--json` |
-| `seedstudio template list` | List built-in (16 frameworks) and private templates | `--mode`, `--ratio`, `--json` |
+| `seedstudio template list` | List built-in (23 frameworks across marketplace, PDP, DTC storefront, ads & series) and private templates | `--mode`, `--ratio`, `--json` |
 | `seedstudio template archive` | Archive or unarchive a template by ID | `--id <templateId>`, `--unarchive`, `--json` |
 | `seedstudio template delete` | Delete a custom template by ID | `--id <templateId>`, `--json` |
 | `seedstudio batch plan` | Plan `matrix` or `series` combinations + `assetBriefs` without rendering | `--mode`, `--config <path>`, `--json` |

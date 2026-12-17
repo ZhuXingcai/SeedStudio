@@ -200,12 +200,19 @@ export function recordToBlueprint(record: TemplateBlueprintRecord): TemplateBlue
   };
 }
 
-/** Idempotently seed all 16 built-in starter frameworks into SQLite. */
+/** Idempotently seed and sync all built-in starter frameworks into SQLite. */
 export function ensureBuiltinTemplates(repo: StorageRepository): void {
   for (const fw of BUILTIN_FRAMEWORKS) {
     const existing = repo.getTemplate(fw.id);
-    if (!existing || existing.slotSchema.version !== fw.version) {
-      repo.upsertTemplate(blueprintToUpsertInput(fw));
+    const upsert = blueprintToUpsertInput(fw);
+    if (
+      !existing ||
+      (existing.sourceKind === 'builtin' &&
+        (existing.slotSchema.version !== fw.version || existing.htmlSource !== upsert.htmlSource))
+    ) {
+      repo.upsertTemplate(
+        existing ? { ...upsert, archivedAt: existing.archivedAt } : upsert,
+      );
     }
   }
 }

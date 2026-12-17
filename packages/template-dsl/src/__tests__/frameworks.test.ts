@@ -9,14 +9,14 @@ import {
   toTemplateSummaryCard,
 } from '../index.js';
 
-describe('16 built-in starter frameworks', () => {
-  test('ships 10 matrix and 6 series validated TemplateBlueprints', () => {
-    expect(STARTER_TEMPLATE_IDS).toHaveLength(16);
-    expect(BUILTIN_FRAMEWORKS).toHaveLength(16);
+describe('23 built-in starter frameworks', () => {
+  test('ships 17 matrix/ecommerce/DTC and 6 series validated TemplateBlueprints', () => {
+    expect(STARTER_TEMPLATE_IDS).toHaveLength(23);
+    expect(BUILTIN_FRAMEWORKS).toHaveLength(23);
 
     const matrix = listBuiltinFrameworks({ mode: 'matrix' });
     const series = listBuiltinFrameworks({ mode: 'series' });
-    expect(matrix).toHaveLength(10);
+    expect(matrix).toHaveLength(17);
     expect(series).toHaveLength(6);
 
     for (const id of STARTER_TEMPLATE_IDS) {
@@ -38,9 +38,9 @@ describe('16 built-in starter frameworks', () => {
     expect(heroSlot?.extras?.minCoverageRatio).toBe(0.85);
   });
 
-  test('all 16 template summaries fit well under the 15,000 char MCP budget', () => {
+  test('all 23 template summaries fit well under the 15,000 char MCP budget', () => {
     const summaries = BUILTIN_FRAMEWORKS.map(toTemplateSummaryCard);
     const serialized = JSON.stringify(summaries);
-    expect(serialized.length).toBeLessThan(10_000);
+    expect(serialized.length).toBeLessThan(14_000);
   });
 });
