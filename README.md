@@ -1,12 +1,12 @@
 # SeedStudio
 
-**SeedStudio** 是一套面向跨境电商与效果广告投放的**本地优先批量营销素材生产工厂**（Static Marketing Asset Factory）：把「商品实拍图本地抠图 + 光影色温识别 → 16 套商业广告/套图框架矩阵化排产 → 原生 HTML 极速直出与 `v44` 活图层精修 → 29 条布局与平台合规审计 → 审图看板与投放 CSV 归因赢家裂变」整合为一套可自托管的工程化工作流。
+**SeedStudio** 是一套面向跨境电商与效果广告投放的 **Agent-First 本地优先静态营销视觉制造引擎与素材/模板供应层**（Static Marketing Asset Factory）：把「商品实拍图本地抠图 + 光影色温识别 → 23 套平台电商/独立站/投流旗舰框架矩阵化排产 → 原生 HTML 极速直出与 `v44` 活图层精修 → 29 条布局与平台合规审计 → 审图看板与投放 CSV 归因赢家裂变」整合为一套可自托管、零内置 LLM 的确定性生产工厂。
 
 ## 核心能力
 
 - **本地免 Key 商品抠图与光影对齐**：基于 `@imgly/background-removal-node` 本地抠图并自动裁剪透明边，提取前景主体主色温（Kelvin）、主光源方向与投影倾角，同步注入母底图 Prompt（`assetBriefs`）与 `directional-contact` 双层方向接触阴影。
 - **双模式批量排产**：
-  - **Ad Matrix（投流测试矩阵）**：覆盖 `feature-callout`、`bold-hook-hero`、`price-anchor`、`us-vs-them`、`before-after`、`social-proof`、`ugc-note`、`stat-shock`、`bundle-stack`、`checklist-reasons` 等 10 套转化框架，支持 `1:1` / `4:5` / `9:16` / `16:9` 跨比例重排与 7 语种（`en/zh/de/fr/es/ja/ko`）。
+  - **Ad & Storefront Matrix（商业单图与投流矩阵，17 套）**：涵盖平台电商主图/SKU/详情页（`marketplace-main-hero`、`marketplace-sku-matrix`、`pdp-ingredient-anatomy`、`pdp-long-story`）、独立站视觉（`dtc-hero-banner`、`dtc-editorial-split`、`dtc-bento-grid`）及 10 套效果投流转化框架，支持 `1:1` / `4:5` / `9:16` / `16:9` 跨比例重排与 7 语种（`en/zh/de/fr/es/ja/ko`）。
   - **Product Series（一致性商品套图）**：统一 BrandKit 视觉基因，一键产出 `clean-hero`、`lifestyle-banner`、`spec-table`、`how-to-steps`、`whats-in-box`、`trust-guarantee` 全套电商详情/主图。
 - **双渲染通道（`v44` 活图层 / `native-html` 极速直出）**：
   - `Editable v44`：全量编译为可逐层拖拽编辑的 `v44` 文档。
@@ -61,12 +61,20 @@ docker compose up -d --build
 | `packages/canvas-engine` | 隔离只读的 `v44` 画布内核、Playwright 渲染池与单图画布编辑器 UI |
 | `packages/media-assets` | 本地抠图、透明边裁剪、光影色温分析、双层方向阴影合成与 BYOK 生图适配器 |
 | `packages/storage` | SQLite WAL 持久化、作业队列租约与内容寻址对象存储 |
-| `packages/template-dsl` | 16 套商业模板框架、Zod SSoT Schema、多语种排版缩放与 HTML 编译器 |
+| `packages/template-dsl` | 23 套商业模板框架、Zod SSoT Schema、多语种排版缩放与 HTML 编译器 |
 | `packages/creative-audit` | 29 条布局/营销/合规体检规则、Contact Sheet 与 30 项 Golden Eval |
 | `packages/orchestrator` | 批处理编排、归因 CSV 分析、赢家裂变、导出打包与 Review HTTP 服务 |
 | `apps/web` | 审图看板、上游建单向导、归因裂变弹窗与懒加载单图精修画布 |
 | `apps/cli` | `seedstudio` 确定性命令行工具（18 条子命令） |
 | `apps/mcp-server` | 15 工具上下文预算受控 MCP Server（stdio / HTTP） |
+
+## 工程治理与架构文档
+
+- 产品宪章、边界与长期路线图：[CONTEXT.md](./CONTEXT.md)
+- 仓库工程约束与快测/门禁约定：[AGENTS.md](./AGENTS.md)
+- 架构决策日志（ADR）：[docs/decisions/](./docs/decisions/)
+- 已知能力边界台账：[docs/IMPOSSIBLE.md](./docs/IMPOSSIBLE.md)
+- 界面与接口字典 / 状态机：[docs/feature-map.md](./docs/feature-map.md) · [docs/statechart.md](./docs/statechart.md)
 
 ## 开源协议与致谢
 
