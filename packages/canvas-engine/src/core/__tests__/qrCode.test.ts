@@ -17,7 +17,7 @@ import type { FreeformDocument, FreeformQrCodeElement, FreeformSlide } from '../
 
 describe('qr payload validation', () => {
   it('accepts 1–512 non-blank characters and rejects everything else', () => {
-    expect(isValidQrPayload('https://dingcard.app')).toBe(true)
+    expect(isValidQrPayload('https://seedstudio.app')).toBe(true)
     expect(isValidQrPayload('x')).toBe(true)
     expect(isValidQrPayload('a'.repeat(QR_PAYLOAD_MAX_LENGTH))).toBe(true)
     expect(isValidQrPayload('')).toBe(false)
@@ -127,10 +127,10 @@ describe('qrcode element in the document', () => {
     const patched = freeformReducer(withQr, {
       type: 'node/update-content',
       slideId: slide.id,
-      updates: [{ path: [qr.id], patch: { payload: 'https://dingcard.app/docs' } }],
+      updates: [{ path: [qr.id], patch: { payload: 'https://seedstudio.app/docs' } }],
     })
     const next = patched.slides[0].nodes[0] as FreeformQrCodeElement
-    expect(next.payload).toBe('https://dingcard.app/docs')
+    expect(next.payload).toBe('https://seedstudio.app/docs')
     // A blank or over-long payload rejects the patch and keeps the element.
     const rejected = freeformReducer(patched, {
       type: 'node/update-content',

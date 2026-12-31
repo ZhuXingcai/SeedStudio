@@ -368,7 +368,7 @@ export function createProgressElement(slide: FreeformSlide): FreeformProgressEle
   }
 }
 
-export function createQrCodeElement(slide: FreeformSlide, payload = 'https://dingcard.app'): FreeformQrCodeElement {
+export function createQrCodeElement(slide: FreeformSlide, payload = 'https://seedstudio.app'): FreeformQrCodeElement {
   return {
     id: randomId(),
     name: '二维码',

@@ -153,7 +153,7 @@ describe('freeform image assets', () => {
       height: 240,
       rotation: 0,
       scale: 1,
-      payload: 'https://dingcard.app',
+      payload: 'https://seedstudio.app',
       dark: '#18181b',
       light: '#ffffff',
       logoSrc: 'img:logo',

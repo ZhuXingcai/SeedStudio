@@ -13,14 +13,14 @@ export const FONT_FETCH_TIMEOUT_MS = 10_000
 export const STYLESHEET_FRESH_MS = 30 * 24 * 60 * 60_000
 
 export function fontCacheDir(env: NodeJS.ProcessEnv = process.env): string {
-  const configured = env.SEEDSTUDIO_FONT_CACHE_DIR?.trim() || env.DINGCARD_FONT_CACHE_DIR?.trim()
+  const configured = env.SEEDSTUDIO_FONT_CACHE_DIR?.trim()
   if (configured) return path.resolve(configured)
   const base = env.XDG_CACHE_HOME?.trim() || path.join(os.homedir(), '.cache')
   return path.join(base, 'seedstudio', 'fonts')
 }
 
 export function fontsSource(env: NodeJS.ProcessEnv = process.env): string | null {
-  const value = env.FONTS_BASE_URL?.trim() || env.SEEDSTUDIO_FONTS_URL?.trim() || env.DINGCARD_FONTS_URL?.trim()
+  const value = env.FONTS_BASE_URL?.trim() || env.SEEDSTUDIO_FONTS_URL?.trim()
   if (!value) return null
   let url: URL | null = null
   try {

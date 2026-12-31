@@ -70,7 +70,7 @@ export function createSystemMetricsSampler(): () => SystemMetrics {
 }
 
 export function browserIdleMs(env: NodeJS.ProcessEnv = process.env): number {
-  const raw = env.SEEDSTUDIO_BROWSER_IDLE_MS?.trim() || env.DINGCARD_BROWSER_IDLE_MS?.trim()
+  const raw = env.SEEDSTUDIO_BROWSER_IDLE_MS?.trim()
   if (!raw) return DEFAULT_BROWSER_IDLE_MS
   if (!/^\d+$/.test(raw)) return DEFAULT_BROWSER_IDLE_MS
   const parsed = Number(raw)
@@ -86,8 +86,8 @@ export function browserMaxContexts(env: NodeJS.ProcessEnv = process.env): number
 }
 
 export function browserConfigKey(env: NodeJS.ProcessEnv = process.env): string {
-  const chromePath = env.SEEDSTUDIO_CHROME_PATH?.trim() || env.DINGCARD_CHROME_PATH?.trim() || ''
-  const isImage = env.SEEDSTUDIO_IMAGE === '1' || env.DINGCARD_IMAGE === '1' ? '1' : '0'
+  const chromePath = env.SEEDSTUDIO_CHROME_PATH?.trim() || ''
+  const isImage = env.SEEDSTUDIO_IMAGE === '1' ? '1' : '0'
   return `${chromePath}\0${isImage}`
 }
 

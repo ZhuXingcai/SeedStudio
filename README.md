@@ -76,6 +76,6 @@ docker compose up -d --build
 - 已知能力边界台账：[docs/IMPOSSIBLE.md](./docs/IMPOSSIBLE.md)
 - 界面与接口字典 / 状态机：[docs/feature-map.md](./docs/feature-map.md) · [docs/statechart.md](./docs/statechart.md)
 
-## 开源协议与致谢
+## 开源协议
 
-本项目采用 **MIT License** 开源（详见 [LICENSE](./LICENSE)）。`packages/canvas-engine` 基于 MIT 协议的 [DingCard](https://github.com/lottshin/DingCard) 核心画布与渲染引擎抽取隔离构建。
+本项目采用 **MIT License** 开源（详见 [LICENSE](./LICENSE) 与 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)）。

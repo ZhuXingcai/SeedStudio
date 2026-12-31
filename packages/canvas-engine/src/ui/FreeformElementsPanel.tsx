@@ -28,7 +28,7 @@ export type ElementPick =
   | { kind: 'icon'; id: string }
 
 /** The drag data type an element tile carries onto the canvas. */
-export const ELEMENT_DRAG_TYPE = 'application/x-dingcard-element'
+export const ELEMENT_DRAG_TYPE = 'application/x-seedstudio-element'
 
 export const SHAPES: Array<{ id: FreeformShapeElement['shape']; label: string }> = [
   { id: 'rect', label: '矩形' },

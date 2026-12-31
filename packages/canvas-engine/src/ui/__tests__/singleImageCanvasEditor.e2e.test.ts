@@ -16,9 +16,9 @@ function packageRoot(): string {
 }
 
 async function launchTestBrowser(): Promise<Browser> {
-  const chromePath = process.env.SEEDSTUDIO_CHROME_PATH?.trim() || process.env.DINGCARD_CHROME_PATH?.trim()
+  const chromePath = process.env.SEEDSTUDIO_CHROME_PATH?.trim()
   const args =
-    process.env.SEEDSTUDIO_IMAGE === '1' || process.env.DINGCARD_IMAGE === '1'
+    process.env.SEEDSTUDIO_IMAGE === '1'
       ? ['--no-sandbox', '--disable-dev-shm-usage']
       : []
   if (chromePath) {

@@ -50,7 +50,7 @@ function storageError(error: unknown): Error {
   return error instanceof Error ? error : new Error('字体读写失败，请稍后重试')
 }
 
-export function createIndexedDbFontBackend(name = 'dingcard.fonts'): FontBackend {
+export function createIndexedDbFontBackend(name = 'seedstudio.fonts'): FontBackend {
   let opening: Promise<IDBDatabase> | null = null
 
   function open(): Promise<IDBDatabase> {

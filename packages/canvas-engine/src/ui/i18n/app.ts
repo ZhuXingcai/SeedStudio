@@ -4,7 +4,7 @@ import { plural } from './plural'
 
 export const app: Record<string, Translation> = {
   // Brand and systems
-  '叮卡': 'DingCard',
+  'SeedStudio': 'SeedStudio',
   '返回工作台': 'Back to dashboard',
   'Markdown 卡片': 'Markdown Cards',
   '自由编辑': 'Freeform',
@@ -13,7 +13,7 @@ export const app: Record<string, Translation> = {
   '海报与封面': 'Posters and covers',
 
   // Login
-  '叮卡能做什么': 'What DingCard does',
+  'SeedStudio 能做什么': 'What SeedStudio does',
   '长文自动排成卡片，': 'Long posts become card sets,',
   '海报随手自由排版': 'posters lay out freely',
   'Markdown 卡片把一篇长文切成一组小红书、微博、推特卡片；自由编辑像做海报一样摆放文字、图片和形状。':
@@ -21,7 +21,7 @@ export const app: Record<string, Translation> = {
   '套编辑器，一个工作台': 'editors, one dashboard',
   '套成品模板': 'ready-made templates',
   '开源，可自部署': 'open source, self-hostable',
-  '创建叮卡账号': 'Create a DingCard account',
+  '创建 SeedStudio 账号': 'Create a SeedStudio account',
   '欢迎回来': 'Welcome back',
   '只需要用户名和密码。': 'All it takes is a username and a password.',
   '登录后继续编辑你的项目。': 'Log in to keep working on your projects.',

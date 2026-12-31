@@ -131,13 +131,13 @@ export function resolveRenderDistDir(
 }
 
 function containerLaunchArgs(): string[] {
-  return process.env.SEEDSTUDIO_IMAGE === '1' || process.env.DINGCARD_IMAGE === '1'
+  return process.env.SEEDSTUDIO_IMAGE === '1'
     ? ['--no-sandbox', '--disable-dev-shm-usage']
     : []
 }
 
 async function launchBrowser(): Promise<Browser> {
-  const chromePath = process.env.SEEDSTUDIO_CHROME_PATH?.trim() || process.env.DINGCARD_CHROME_PATH?.trim()
+  const chromePath = process.env.SEEDSTUDIO_CHROME_PATH?.trim()
   if (chromePath) {
     try {
       return await chromium.launch({ executablePath: chromePath, headless: true, args: containerLaunchArgs() })

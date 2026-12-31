@@ -702,7 +702,7 @@ function readPngDimensions(filePath) {
  * @returns {Promise<import('playwright-core').Browser>}
  */
 async function launchGeneratorBrowser() {
-  const chromePath = process.env.SEEDSTUDIO_CHROME_PATH?.trim() || process.env.DINGCARD_CHROME_PATH?.trim();
+  const chromePath = process.env.SEEDSTUDIO_CHROME_PATH?.trim();
   if (chromePath) {
     try {
       return await chromium.launch({ executablePath: chromePath, headless: true });

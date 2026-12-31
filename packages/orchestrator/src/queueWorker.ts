@@ -95,8 +95,7 @@ export interface RunBatchQueueOptions {
 export function validateFontsBaseUrl(env: NodeJS.ProcessEnv = process.env): void {
   const raw =
     env.FONTS_BASE_URL?.trim() ||
-    env.SEEDSTUDIO_FONTS_URL?.trim() ||
-    env.DINGCARD_FONTS_URL?.trim();
+    env.SEEDSTUDIO_FONTS_URL?.trim();
   if (!raw) return;
   let parsed: URL | null = null;
   try {
